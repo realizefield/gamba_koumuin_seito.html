@@ -132,6 +132,22 @@
   .s11 .card-footer-link{ background:#fef0f0; color:#c0392b; }
 
   /* 英文法 */
+  /* 非言語の「まとめ・補講」カード：赤系の中で少し色を変える */
+  .s-sx .card-emoji{ background:#fdeee3; }
+  .s-sx .card-category{ background:#d9622b; color:white; }
+  .s-sx .card-footer-link{ background:#fdeee3; color:#c2511f; }
+  /* SPI-H 言語（国語） */
+  .s-bl{ background:#eaf3fc; }
+  .s-bl .card-emoji{ background:#d3e6f8; }
+  .s-bl .card-category{ background:#2f6fb3; color:white; }
+  .s-bl .card-footer-link{ background:#d3e6f8; color:#245a96; }
+  .s-sxg{ background:#eaf6ec; }
+  .s-sxg .card-emoji{ background:#d3ecd8; }
+  .s-sxg .card-category{ background:#2e8b57; color:white; }
+  .s-sxg .card-footer-link{ background:#d3ecd8; color:#2e7d4f; }
+  .s-h .card-emoji{ background:#e4f2e6; }
+  .s-h .card-category{ background:#2e7d4f; color:white; }
+  .s-h .card-footer-link{ background:#e4f2e6; color:#2e7d4f; }
   .s12 .card-emoji{ background:#e8f5e9; }
   .s12 .card-category{ background:#2e7d32; color:white; }
   .s12 .card-footer-link{ background:#e8f5e9; color:#2e7d32; }
@@ -260,19 +276,33 @@
   </div>
   <div class="cards-grid" style="margin-bottom:48px;">
 
-    <!-- SPI 損益算 -->
-    <a class="subject-card s11" href="https://realizefield.github.io/spi/SPI_soneki_index.html" target="_blank">
+    <!-- SPI 計算の基礎 -->
+    <a class="subject-card s-bl" href="https://realizefield.github.io/spi/SPI_kiso_index.html" target="_blank">
       <div class="card-top">
-        <div class="card-emoji">💰</div>
+        <div class="card-emoji">🔥</div>
         <div class="card-info">
           <div class="card-category">SPI 非言語</div>
-          <div class="card-name">損益算 完全マスターコース</div>
-          <div class="card-level">⭐〜⭐⭐⭐　全6単元・180問以上</div>
+          <div class="card-name">計算の基礎（分数〜連立方程式）</div>
+          <div class="card-level">⭐　全6分野・42単元</div>
           <div class="shared-badge">🏢 就活・転職・公務員試験対応</div>
         </div>
       </div>
-      <div class="card-desc">割合・値引き・方程式・仮置き・等式チェーンまで、SPIで頻出の損益算を体系的に学習。解説→演習→確認の3段階構成で、初学者から上級パターンまで対応しています。</div>
+      <div class="card-desc">分数・小数・正負の数・文字式・一次方程式・連立方程式。計算をわすれてしまった方は、ここから。学習するたびにパネルの色が赤・橙・黄…と変わります。</div>
       <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+
+    <!-- SPI コース一覧 -->
+    <a class="subject-card s-bl" href="https://realizefield.github.io/spi/koumuin-spi.html" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">🗂️</div>
+        <div class="card-info">
+          <div class="card-category">SPI 非言語</div>
+          <div class="card-name">SPI 非言語 コース一覧（おすすめの進め方）</div>
+          <div class="card-level">割合・比 → 損益算 → 速さ → 仕事算 → 事務処理・文章題ほか</div>
+        </div>
+      </div>
+      <div class="card-desc">10のコースをまとめて確認できます。数学に自信がない方は「割合・比」から。各パターンの最後の「総合確認」は、制限時間つきで、何度でもやり直せます。</div>
+      <div class="card-footer-link">コース一覧を見る <span>→</span></div>
     </a>
 
     <!-- SPI 割合・比 -->
@@ -287,6 +317,21 @@
         </div>
       </div>
       <div class="card-desc">％の意味から、増える・減る、増加率、比と比例配分、食塩水の濃度まで。数学が苦手な方は、ここから始めるのがおすすめです。「解説 → 例題 → 演習 → 総合確認」の順に、パターンごとに学べます。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+
+    <!-- SPI 損益算 -->
+    <a class="subject-card s11" href="https://realizefield.github.io/spi/SPI_soneki_index.html" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">💰</div>
+        <div class="card-info">
+          <div class="card-category">SPI 非言語</div>
+          <div class="card-name">損益算 完全マスターコース</div>
+          <div class="card-level">⭐〜⭐⭐⭐　全6単元・180問以上</div>
+          <div class="shared-badge">🏢 就活・転職・公務員試験対応</div>
+        </div>
+      </div>
+      <div class="card-desc">割合・値引き・方程式・仮置き・等式チェーンまで、SPIで頻出の損益算を体系的に学習。解説→演習→確認の3段階構成で、初学者から上級パターンまで対応しています。</div>
       <div class="card-footer-link">学習する <span>→</span></div>
     </a>
 
@@ -320,18 +365,138 @@
       <div class="card-footer-link">学習する <span>→</span></div>
     </a>
 
-    <!-- SPI コース一覧 -->
-    <a class="subject-card s11" href="https://realizefield.github.io/spi/koumuin-spi.html" target="_blank" style="grid-column:1/-1;">
+    <!-- SPI 事務処理・文章題・確率・表とグラフ -->
+    <a class="subject-card s11" href="https://realizefield.github.io/spi/SPI_jimu_index.html" target="_blank">
       <div class="card-top">
-        <div class="card-emoji">🗂️</div>
+        <div class="card-emoji">🧩</div>
         <div class="card-info">
           <div class="card-category">SPI 非言語</div>
-          <div class="card-name">SPI 非言語 コース一覧（おすすめの進め方）</div>
-          <div class="card-level">割合・比 → 損益算 → 速さ → 仕事算</div>
+          <div class="card-name">事務処理・文章題・確率・表とグラフ マスターコース</div>
+          <div class="card-level">⭐〜⭐⭐⭐　全11単元・121問</div>
+          <div class="shared-badge">🏢 就活・転職・公務員試験対応</div>
         </div>
       </div>
-      <div class="card-desc">4つのコースをまとめて確認できます。数学に自信がない方は「割合・比」から。各パターンの最後の「総合確認」は、制限時間つきで、何度でもやり直せます。</div>
-      <div class="card-footer-link">コース一覧を見る <span>→</span></div>
+      <div class="card-desc">事務処理検査（照合・置換）、割合・年齢算・集合の文章題、順列・組合せ・確率、運賃表やグラフの読み取りまで。各問題に「ヒント1→2→3」があり、少しずつ考え方を確かめながら進められます。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+
+    <!-- SPI 推論 -->
+    <a class="subject-card s11" href="https://realizefield.github.io/spi/SPI_suiron_index.html" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">🔎</div>
+        <div class="card-info">
+          <div class="card-category">SPI 非言語</div>
+          <div class="card-name">推論 マスターコース</div>
+          <div class="card-level">⭐〜⭐⭐⭐　全4単元・44問</div>
+          <div class="shared-badge">🏢 就活・転職・公務員試験対応</div>
+        </div>
+      </div>
+      <div class="card-desc">位置関係・区画の接し方・勝ち負け・論理。条件を表にして「確実にいえること」を選ぶ練習です。各問題に「ヒント1→2→3」があり、少しずつ考え方を確かめながら進められます。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+
+    <!-- SPI 模擬試験 -->
+    <a class="subject-card s11" href="https://realizefield.github.io/spi/SPI_mogi_index.html" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">⏱️</div>
+        <div class="card-info">
+          <div class="card-category">SPI 力だめし</div>
+          <div class="card-name">模擬試験（制限時間つき・採点つき）</div>
+          <div class="card-level">⭐⭐⭐　6種類×3セット</div>
+          <div class="shared-badge">🏢 就活・転職・公務員試験対応</div>
+        </div>
+      </div>
+      <div class="card-desc">照合・運賃表・置換・計算・漢字の正誤・非言語。本番と同じように時間を計って解き、正答率と解説を確認できます。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+
+  </div>
+
+  <!-- ── SPI-H 言語（国語） ── -->
+  <!-- 補講（SPI-H のすぐ上） -->
+  <div class="cards-grid" style="margin-bottom:48px;">
+
+    <!-- SPI 損益算 χで解く -->
+    <a class="subject-card s-sxg" href="https://realizefield.github.io/spi/SPI_sx_index.html" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">✖️</div>
+        <div class="card-info">
+          <div class="card-category">SPI 非言語</div>
+          <div class="card-name">損益算補講　損益算 χ（エックス）で解く 20パターン</div>
+          <div class="card-level">⭐〜⭐⭐　全6単元・66問</div>
+          <div class="shared-badge">🏢 就活・転職・公務員試験対応</div>
+        </div>
+      </div>
+      <div class="card-desc">損益算が苦手な方へ。求めるものを χ とおいて式を1本つくる方法で、全20パターンを学習します。ヒント1・2・3つき。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+
+    <!-- SPI 食塩水補講 -->
+    <a class="subject-card s-sxg" href="https://realizefield.github.io/spi/SPI_sw_index.html" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">🧪</div>
+        <div class="card-info">
+          <div class="card-category">SPI 非言語</div>
+          <div class="card-name">割合・比の補講　食塩水濃度</div>
+          <div class="card-level">⭐〜⭐⭐　全6単元・66問</div>
+          <div class="shared-badge">🏢 就活・転職・公務員試験対応</div>
+        </div>
+      </div>
+      <div class="card-desc">食塩水が苦手な方のための補講。「500人の3％は？」と図で割合の便利さを知るところから、濃度・水を加える・混ぜる・入れかえまで。ヒント1・2・3つきです。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+
+  </div>
+
+  <div class="section-title">SPI-H 言語対策（国語）</div>
+  <p style="font-size:0.78rem;color:var(--muted);line-height:1.8;margin-bottom:12px;margin-top:-16px;">
+    漢字の読み書き・語句の意味・2語の関係など、SPI-H の国語（言語）分野の対策です。まず「言語対策基礎」で土台をつくり、「漢字・語句 パターン学習」へ進みます。
+  </p>
+  <div class="cards-grid s-h-grid" style="margin-bottom:48px;">
+
+    <!-- SPI-H 言語対策基礎 -->
+    <a class="subject-card s-h" href="https://realizefield.github.io/j-kanji/kounin-kanji-index.html" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">📖</div>
+        <div class="card-info">
+          <div class="card-category">SPI-H 言語</div>
+          <div class="card-name">SPI-H 言語対策基礎（漢字）</div>
+          <div class="card-level">⭐　言語の基礎</div>
+          <div class="shared-badge">🏢 就活・転職・公務員試験対応</div>
+        </div>
+      </div>
+      <div class="card-desc">漢字の読み書きなど、言語分野の土台をつくります。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+
+    <!-- SPI 漢字・語句 -->
+    <a class="subject-card s-h" href="https://realizefield.github.io/spi/spi-kanji/index.html" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">📝</div>
+        <div class="card-info">
+          <div class="card-category">SPI-H 言語</div>
+          <div class="card-name">漢字・語句 パターン学習コース</div>
+          <div class="card-level">⭐〜⭐⭐　全16パターン</div>
+          <div class="shared-badge">🏢 就活・転職・公務員試験対応</div>
+        </div>
+      </div>
+      <div class="card-desc">漢字の読み書き、語句の意味、2語の関係を、出題パターンごとに5問ずつ練習します。まちがえた問題は「苦手カード」に集まり、くり返し復習できます。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+
+    <!-- SPI 英語（ENG） -->
+    <a class="subject-card s-h" href="https://realizefield.github.io/gamba-koumuindemo/SPI_eigo.html" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">🔤</div>
+        <div class="card-info">
+          <div class="card-category">SPI 英語</div>
+          <div class="card-name">SPI 英語（ENG）対策コース</div>
+          <div class="card-level">⭐〜⭐⭐　同意語・反意語・英英辞典・空欄補充・長文読解</div>
+          <div class="shared-badge">🏢 就活・転職・公務員試験対応</div>
+        </div>
+      </div>
+      <div class="card-desc">頻出語 約370項目の一覧表（発音ボタン付き）と、毎回ちがう問題が出る単語ドリル、長文読解30問（和訳・重要語ポップ付き）で学べます。覚えたい単語は「覚える」ボタンでためて、意味を選ぶクイズに挑戦できます。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
     </a>
 
   </div>
@@ -453,6 +618,59 @@
       <div class="card-footer-link">学習する <span>→</span></div>
     </a>
 
+    <!-- 化学（公務員化学プログラム） -->
+    <a class="subject-card s5" href="https://realizefield.github.io/gamba-koumuindemo/koumuin_kagaku_butsushitsu_kousei.html" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">⚗️</div>
+        <div class="card-info">
+          <div class="card-category">自然科学</div>
+          <div class="card-name">化学① 物質の構成</div>
+          <div class="card-level">⭐⭐　標準レベル</div>
+        </div>
+      </div>
+      <div class="card-desc">純物質と混合物・原子・イオン・周期表・化学結合など。ポイント→例題→演習→公務員の過去問類題→総合確認の流れで学べます。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+
+    <a class="subject-card s5" href="https://realizefield.github.io/gamba-koumuindemo/koumuin_kagaku_mol_hanno.html" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">⚗️</div>
+        <div class="card-info">
+          <div class="card-category">自然科学</div>
+          <div class="card-name">化学② 物質量と化学反応式</div>
+          <div class="card-level">⭐⭐　標準レベル</div>
+        </div>
+      </div>
+      <div class="card-desc">mol・モル質量・モル体積・濃度・反応式の計算。図の答えは赤い四角でかくれ、ヒントボタンで考え方も確認できます。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+
+    <a class="subject-card s5" href="https://realizefield.github.io/gamba-koumuindemo/kagaku_shuukihyou_anki.html" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">⚗️</div>
+        <div class="card-info">
+          <div class="card-category">自然科学</div>
+          <div class="card-name">化学 周期表の暗記</div>
+          <div class="card-level">⭐　暗記</div>
+        </div>
+      </div>
+      <div class="card-desc">周期表の元素を、語呂とカードで効率よく覚えます。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+
+    <a class="subject-card s5" href="https://realizefield.github.io/gamba-koumuindemo/kagaku_enshoku_anki.html" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">⚗️</div>
+        <div class="card-info">
+          <div class="card-category">自然科学</div>
+          <div class="card-name">化学 炎色反応の暗記</div>
+          <div class="card-level">⭐　暗記</div>
+        </div>
+      </div>
+      <div class="card-desc">炎色反応の色と元素を、語呂で覚えて10問クイズで確かめます。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+
 
     <!-- 情報1 -->
     <a class="subject-card s1" href="https://realizefield.github.io/kounin-joho/joho_index.html" target="_blank">
@@ -510,19 +728,19 @@
       <div class="card-footer-link">学習する <span>→</span></div>
     </a>
 
-    <!-- 経済学 Coming Soon -->
-    <div class="subject-card s_keizai" style="opacity:0.55;cursor:default;">
+    <!-- 経済学 -->
+    <a class="subject-card s_keizai" href="https://realizefield.github.io/koumuin-keizaigaku/keizai_index.html" target="_blank">
       <div class="card-top">
         <div class="card-emoji">📈</div>
         <div class="card-info">
           <div class="card-category">専門科目</div>
-          <div class="card-name">経済学（ミクロ・マクロ）（準備中）</div>
+          <div class="card-name">経済学（ミクロ・マクロ）</div>
           <div class="card-level">⭐⭐⭐　国家公務員大卒程度・地方公務員上級レベル</div>
         </div>
       </div>
-      <div class="card-desc">ミクロ経済学（消費者行動・生産可能曲線・市場理論）を中心に全10章構成で順次公開予定です。過去問ベースの確認テストとSVG図解で理解が深まります。</div>
-      <div class="card-footer-link" style="opacity:0.6;">準備中 <span>—</span></div>
-    </div>
+      <div class="card-desc">ミクロ経済学（消費者行動・生産可能曲線・市場理論）からマクロ経済学・経済学史まで、全10単元を公開中です。単元ごとに解説・練習問題・確認問題があり、図解で理解が深まります。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
 
     <!-- 政治経済 -->
     <a class="subject-card s7" href="https://realizefield.github.io/seikei/seikei_index.html" target="_blank">

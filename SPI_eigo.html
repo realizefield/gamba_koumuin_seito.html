@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SPI 英語（ENG）コース｜GAMBA</title>
+<style>
+:root{--main:#1f6f8b;--main-d:#16536a;--soft:#e8f4f8;--ok:#2e8b57;--ok-bg:#e7f6ec;--ng:#c0392b;--ng-bg:#fdecea;--warn:#f5a623;--ink:#222;--line:#d5dde2;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Meiryo",sans-serif;color:var(--ink);background:#f4f7f9;line-height:1.8}
+header{background:var(--main);color:#fff;padding:18px 16px}
+header h1{margin:0;font-size:1.35rem}
+header p{margin:4px 0 0;font-size:.9rem;opacity:.9}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav button{border:1px solid var(--main);background:#fff;color:var(--main);padding:8px 12px;border-radius:20px;font-size:.9rem;cursor:pointer}
+nav button.on{background:var(--main);color:#fff}
+nav button .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ccc;margin-left:6px}
+nav button .dot.done{background:var(--ok)}
+main{max-width:860px;margin:0 auto;padding:14px}
+section.pat{display:none}
+section.pat.show{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.card h2{margin:0 0 8px;font-size:1.1rem;color:var(--main-d);border-left:5px solid var(--main);padding-left:8px}
+.card h3{margin:12px 0 4px;font-size:1rem;color:var(--main-d)}
+.point{background:var(--soft);border-color:#b8dbe7}
+.tip{background:#fff8e6;border:1px solid #f0d58a;border-radius:8px;padding:8px 12px;margin:10px 0;font-size:.95rem}
+table.v{border-collapse:collapse;width:100%;font-size:.92rem;margin:6px 0}
+table.v th,table.v td{border:1px solid var(--line);padding:4px 8px;text-align:left}
+table.v th{background:#f0f5f7}
+.q{border-top:1px dashed var(--line);padding:12px 0}
+.q:first-of-type{border-top:none}
+.qn{display:inline-block;background:var(--main);color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;font-size:.85rem;margin-right:6px}
+.stem{font-weight:bold;font-size:1.05rem;margin:4px 0}
+.ja{color:#555;font-size:.92rem;margin:2px 0 4px}
+.en{font-size:1.02rem}
+.passage{background:#fafafa;border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0;font-size:1rem;line-height:1.9}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.opts.long{grid-template-columns:1fr}
+.opt{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 10px;text-align:left;font-size:1rem;cursor:pointer}
+.opt:hover{background:var(--soft)}
+.opt.sel{border-color:var(--main);background:var(--soft)}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ng{border-color:var(--ng);background:var(--ng-bg)}
+.opt.locked{cursor:default}
+.opt.locked:hover{background:#fff}
+.opt.ok.locked:hover{background:var(--ok-bg)}
+.opt.ng.locked:hover{background:var(--ng-bg)}
+.ex{display:none;margin-top:10px;padding:10px 12px;border-radius:8px;background:#f7f7f7;border-left:5px solid var(--main);font-size:.95rem}
+.ex.show{display:block}
+.ex .r{font-weight:bold}
+.ex .r.ok{color:var(--ok)}.ex .r.ng{color:var(--ng)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.timer{font-size:1.2rem;font-weight:bold;color:var(--main-d)}
+.timer.low{color:var(--ng)}
+button.main{background:var(--main);color:#fff;border:none;border-radius:8px;padding:10px 18px;font-size:1rem;cursor:pointer}
+button.main:hover{background:var(--main-d)}
+button.sub{background:#fff;color:var(--main);border:1px solid var(--main);border-radius:8px;padding:8px 14px;cursor:pointer}
+.score{font-size:1.15rem;font-weight:bold;margin:8px 0}
+.mini{font-size:.85rem;color:#666}
+.spk{display:inline-block;cursor:pointer;margin:0 6px;padding:0 6px;border-radius:12px;background:var(--soft);color:var(--main-d);font-size:.95rem;line-height:1.6;user-select:none}
+.spk:hover{background:#cfe7f0}.spk.on{background:var(--warn);color:#fff}
+.opt .spk{margin:0 0 0 8px;padding:2px 10px}
+.vbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+table.v td.w{font-weight:bold;white-space:nowrap}
+.voice{font-size:.8rem;color:#777}
+.kw{border-bottom:2px solid var(--warn);background:#fff4d6;border-radius:3px;padding:0 2px;cursor:pointer}
+.kw:hover{background:#ffe7a8}
+.wrongov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:12px}
+.wrongbox{position:relative;background:#fff;border:2px solid var(--main);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.3);padding:16px 18px;width:min(96vw,520px);max-height:86vh;display:flex;flex-direction:column}
+.wrongbox h3{margin:0 24px 4px 0;color:var(--main-d)}
+.wrongbox .kwx{position:absolute;top:4px;right:12px;font-size:1.5rem;color:#888;cursor:pointer}
+.wrongscroll{overflow:auto;margin-top:8px}
+.kwpop{position:fixed;z-index:50;background:#fff;border:2px solid var(--main);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:12px 16px 12px;max-width:min(92vw,330px);min-width:230px}
+.kwpop .kwx{position:absolute;top:2px;right:10px;font-size:1.3rem;color:#888;cursor:pointer}
+.kwpop .kwb{font-size:1.25rem;font-weight:bold;color:var(--main-d)}
+.kwpop .kwm{margin:4px 0 8px;font-size:1.05rem}
+.kwpop .kwbtn button{margin:2px 4px 2px 0;font-size:.92rem;padding:8px 12px}
+.trbox{margin-top:8px;padding:10px 12px;background:#f3f9f4;border-left:5px solid var(--ok);border-radius:6px;font-size:.98rem;line-height:1.9}
+.trbox[hidden]{display:none}
+footer{text-align:center;color:#888;font-size:.8rem;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>SPI 英語（ENG）コース</h1>
+  <p>同意語・反意語・英英辞典・空欄補充・長文読解 ／ 1パターンずつ「ポイント → 解説 → 例題 → 演習5問 → 総合確認3問」</p>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>江原予備校 GAMBA ／ SPI英語（ENG）</footer>
+
+<script>
+/* ===== 教材データ ===== */
+const L=["A","B","C","D","E","F"];
+const TRUE6=["①のみ","②のみ","③のみ","①と②","①と③","②と③"];
+
+const PASSAGES={
+ ex:`Many city libraries are changing the way they {{serve|serve|（人々に）サービスを提供する}} the public. In the past, a library was a quiet place only for reading and borrowing books. Recently, however, more libraries have added cafés, study rooms, and event spaces. A {{librarian|librarian|図書館の司書}} in Kumamoto said that younger visitors now come not only to borrow books but also to meet friends and study together. Some older people {{worry|worry|心配する}} that the library will become too noisy, so many libraries keep a {{separate|separate|別の、分かれた}} silent area for them.`,
+ p1:`Bike-sharing services have become popular in many large cities. Users can {{rent|rent|有料で借りる}} a bicycle at one station and return it at another, which makes short trips easy. City officials say that the services {{reduce|reduce|減らす}} {{traffic jams|traffic jam|交通渋滞}} and help people to avoid {{crowded|crowded|混雑した}} trains. However, some {{residents|resident|住民}} {{complain|complain|不満を言う}} that bicycles are often left in the wrong places, such as in front of shops. To {{solve|solve|解決する}} this problem, the companies now ask users to take a photo of the bicycle when they return it.`,
+ p2:`Many teenagers do not get enough sleep. A recent {{survey|survey|（アンケートなどの）調査}} of 2,000 high school students found that more than half slept less than seven hours on school days. The main reason was not homework but the use of smartphones late at night. Doctors {{warn|warn|警告する}} that {{lack|lack|不足}} of sleep makes it hard to {{concentrate|concentrate|集中する}} in class. Some schools have therefore started to begin lessons thirty minutes later in the morning, and teachers report that students seem more active.`,
+ p3:`Honey bees are important for farming. When bees visit flowers to collect food, they carry {{pollen|pollen|花粉}} from one flower to another, and this helps plants to {{produce|produce|（実などを）つける、生み出す}} fruit. In recent years, however, the number of bees has been {{falling|fall|減る、落ちる}} in several countries. Scientists think that some {{chemicals|chemical|化学物質}} used on farms, as well as the {{loss|loss|失うこと、なくなること}} of wild flowers, may be the cause. Some farmers now leave {{strips|strip|細長い帯状の土地}} of wild flowers beside their fields so that bees have places to {{feed|feed|えさを食べる}}.`,
+ p4:`In many countries, shops have started to charge money for plastic bags. {{Supporters|supporter|支持者}} say that this {{encourages|encourage|促す、勇気づける}} people to bring their own bags and {{reduces|reduce|減らす}} {{waste|waste|ごみ、むだ}}. A study in one city found that the use of plastic bags {{dropped|drop|減る、落ちる}} by more than 70 percent in the first year. However, some shop owners worry that customers may buy less. The city government says it will watch sales carefully for the next two years.`,
+ p5:`More and more university students are taking some of their classes online. Online classes are {{convenient|convenient|便利な}} because students can watch the {{lectures|lecture|講義}} at any time and from any place. Some students, however, say that it is difficult to keep their {{motivation|motivation|やる気}} when they study alone at home. To help them, one university has started small online groups in which students can {{discuss|discuss|話し合う}} the lessons with each other. According to a survey, students in these groups finished more of their homework than those who studied alone.`,
+ p6:`A small fishing village in the south of Japan was once in {{danger|danger|危機、危険}} of {{disappearing|disappear|消える}}. Young people left for the cities, and the village lost half of its {{population|population|人口}} in thirty years. Then a group of villagers began to {{hold|hold|開催する}} a seafood festival every autumn. The festival {{attracts|attract|引きつける}} more than 20,000 visitors a year, and several young families have moved back to the village to open restaurants.`,
+ p7:`In a busy city in Japan, a group of neighbors turned an empty {{lot|lot|空き地}} into a community garden. Anyone who lives nearby can {{grow|grow|育てる}} vegetables there for a small yearly fee. The garden has become a place where people of different ages can {{chat|chat|おしゃべりする}} and share {{tips|tip|こつ、助言}}. One member, a retired teacher, says she has made more friends in the past year than in the previous ten. Next spring, the group plans to {{invite|invite|招待する}} local school children to learn about farming.`,
+ p8:`Convenience stores in Japan do much more than sell food and drinks. Many of them now {{provide|provide|提供する}} services such as bill payment and ticket sales. In small towns where other shops have closed, a convenience store may be the only place where older residents can buy daily goods. Some stores have even started to {{deliver|deliver|届ける}} lunch boxes to people who cannot leave their homes. Store managers say that these services help them to {{survive|survive|生き残る}} in areas with a shrinking population.`,
+ p9:`Cheap clothes are now easy to buy, but many people {{discard|discard|捨てる}} them after wearing them only a few times. Producing and throwing away so many clothes is bad for the {{environment|environment|環境}}. To change this, some young people have started to buy {{second-hand|second-hand|中古の}} clothes at online shops. A recent survey found that about one in three people in their twenties had bought used clothes in the past year. Experts say that the number is likely to {{rise|rise|増える}} further.`,
+ c3:`Since the pandemic, more companies in Japan have allowed their employees to {{work from home|work from home|在宅で働く}} some days of the week. Many workers say that they save time because they no longer need to {{commute|commute|通勤する}} to the office every day. However, some managers worry that it is harder to {{communicate|communicate|意思を伝え合う}} with team members who are not in the same room. To {{overcome|overcome|克服する}} this problem, a few companies hold short online meetings every morning.`,
+ c4:`A survey of elementary school students shows that children who read books every day tend to do better in school. The {{researchers|researcher|研究者}} say that reading helps children to build their {{vocabulary|vocabulary|語彙}} and to understand difficult ideas more easily. However, the survey also found that nearly 40 percent of the students read no books at all outside school during a month. To {{encourage|encourage|促す、勇気づける}} reading, some schools have started a ten-minute reading time before the first lesson.`,
+ c1:`Last year, a small town in Japan started a free bus service for people over 70. Before the service began, many older {{residents|resident|住民}} stopped going out because the nearest shop was two kilometers from their homes. Now they can go shopping and visit the hospital without asking family members for a {{ride|ride|（車に）乗せてもらうこと}}. The town spends about 10 million yen a year on the service, but officials believe the {{cost|cost|費用}} is {{worth it|worth|それだけの価値がある}}, since older people who go out often {{tend to|tend to|〜しがちである}} stay {{healthier|healthy|健康な}}. Other towns are now planning {{similar|similar|似た}} services.`,
+ c2:`In Japan, school lunch is not just a meal. In many {{elementary|elementary|小学校の}} schools, students {{serve|serve|（食べ物を）配る}} the food to their classmates and clean up afterward. Teachers say that this teaches children to {{cooperate|cooperate|協力する}} and to {{respect|respect|尊重する}} the people who prepare their food. Some foreign visitors are surprised to see this, because in their countries, cafeteria staff usually do all the work.`
+};
+
+const PATTERNS=[
+{
+ id:"dougi", name:"① 同意語", time:"演習 5問を約3分",
+ intro:"最初の単語と「意味が最も近い語」を、A〜Eの中から1つ選ぶ問題です。",
+ point:[
+  "知っている単語なら、見た瞬間に解ける問題です。考え込むより「知っているか、知らないか」の勝負です。",
+  "まず、最初の単語の意味を日本語で思い浮かべます。次に、選択肢を1つずつ日本語にして、いちばん近いものを選びます。",
+  "反意語（反対の意味）の選択肢が混ざっていることがよくあります。「意味が近い」を「反対」と読み違えないように、問題文をもう一度確認しましょう。"
+ ],
+ tip:"【30秒で解く方法】単語の意味を日本語で言えるなら、選択肢を順に見て、同じ意味の語を探すだけです。意味が分からない語が3つ以上あるときは、深追いしないで次の問題に進みましょう。",
+ vocab:[["abandon","見捨てる"],["assist","手伝う"],["rapid","速い"],["huge","巨大な"],["assume","〜と思う、仮定する"],["reply","返事をする"],["brave","勇敢な"],["mistake","間違い"]],
+ example:{
+  stem:"abandon", sub:"最初の単語と最も近い意味の語を選びなさい。",
+  opts:["protect","leave","collect","borrow","admire"], ans:1,
+  ex:"abandon は「（人や物を）見捨てる、置き去りにする」という意味です。<br>A protect（守る）／B leave（置き去りにする、見捨てる）←正解／C collect（集める）／D borrow（借りる）／E admire（感心する）<br>中学の単語 leave は「去る」だけでなく「置いていく」の意味もあります。"
+ },
+ practice:[
+  {stem:"assist",opts:["ignore","delay","help","forbid","borrow"],ans:2,ex:"assist は「手伝う、助ける」。<br>A ignore（無視する）／B delay（遅らせる）／C help（助ける）←正解／D forbid（禁じる）／E borrow（借りる）"},
+  {stem:"rapid",opts:["quick","gentle","heavy","narrow","silent"],ans:0,ex:"rapid は「速い、急な」。<br>A quick（速い）←正解／B gentle（やさしい）／C heavy（重い）／D narrow（狭い）／E silent（静かな）"},
+  {stem:"huge",opts:["tiny","quiet","fragile","sudden","enormous"],ans:4,ex:"huge は「巨大な」。<br>A tiny（とても小さい）←反対の意味／B quiet（静かな）／C fragile（壊れやすい）／D sudden（突然の）／E enormous（巨大な）←正解"},
+  {stem:"enough",opts:["empty","sufficient","rare","costly","equal"],ans:1,ex:"enough は「十分な」。<br>A empty（からの）／B sufficient（十分な）←正解／C rare（まれな）／D costly（高価な）／E equal（等しい）"},
+  {stem:"assume",opts:["insist","refuse","prevent","suppose","invite"],ans:3,ex:"assume は「〜だと思う、仮定する」。<br>A insist（主張する）／B refuse（断る）／C prevent（防ぐ）／D suppose（思う、仮定する）←正解／E invite（招待する）"}
+ ],
+ check:[
+  {stem:"reply",opts:["request","promise","answer","warn","invent"],ans:2,ex:"reply は「返事をする、答える」。<br>A request（頼む）／B promise（約束する）／C answer（答える）←正解／D warn（警告する）／E invent（発明する）"},
+  {stem:"brave",opts:["afraid","lazy","polite","clever","courageous"],ans:4,ex:"brave は「勇敢な」。<br>A afraid（怖がって）←反対に近い／B lazy（なまけ者の）／C polite（礼儀正しい）／D clever（賢い）／E courageous（勇気のある）←正解"},
+  {stem:"mistake",opts:["habit","error","danger","result","reward"],ans:1,ex:"mistake は「間違い」。<br>A habit（習慣）／B error（誤り）←正解／C danger（危険）／D result（結果）／E reward（ほうび）"}
+ ]
+},
+{
+ id:"hangi", name:"② 反意語", time:"演習 5問を約3分",
+ intro:"最初の単語と「反対の意味の語」を、A〜Eの中から1つ選ぶ問題です。",
+ point:[
+  "同意語と同じで、単語の意味を知っていればすぐに解けます。まず最初の単語を日本語にして、反対の意味を日本語で考えましょう。",
+  "選択肢には、最初の単語と「同じ意味の語」がわざと混ざっています。反対を選ぶ問題なので、同じ意味の語を選ばないように気をつけましょう。",
+  "動作の反対には注意が必要です。たとえば borrow（借りる）の反対は、return（返す）ではなく lend（貸す）です。「借りる人」と「貸す人」の関係で考えると分かります。"
+ ],
+ tip:"【試験場でのコツ】日本語で反対の意味を考えてから選択肢を見ると、かなり絞り込めます。分からない語は、意味が近い語を先に消して、残りから選びましょう。",
+ vocab:[["expand","広がる ↔ shrink 縮む"],["victory","勝利 ↔ defeat 敗北"],["include","含む ↔ exclude 除く"],["accept","受け入れる ↔ refuse 断る"],["borrow","借りる ↔ lend 貸す"],["generous","気前のよい ↔ stingy けちな"],["arrive","到着する ↔ depart 出発する"],["public","公の ↔ private 私的な"],["attack","攻撃する ↔ defend 守る"]],
+ example:{
+  stem:"expand", sub:"最初の単語と反対の意味の語を選びなさい。",
+  opts:["grow","shrink","spread","enlarge","extend"], ans:1,
+  ex:"expand は「広がる、拡大する」。反対は「縮む」です。<br>A grow（大きくなる）／B shrink（縮む）←正解／C spread（広がる）／D enlarge（大きくする）／E extend（のばす）<br>A・C・D・E は、どれも expand に近い意味です。同じ意味の語が4つ並ぶときは、残りの1つが反対の語です。"
+ },
+ practice:[
+  {stem:"victory",opts:["defeat","battle","prize","team","score"],ans:0,ex:"victory は「勝利」。反対は「敗北」です。<br>A defeat（敗北）←正解／B battle（戦い）／C prize（賞）／D team（チーム）／E score（得点）"},
+  {stem:"include",opts:["contain","involve","hold","carry","exclude"],ans:4,ex:"include は「含む」。反対は「除く」です。<br>A contain（含む）／B involve（含む、巻き込む）／C hold（持つ）／D carry（運ぶ）／E exclude（除く）←正解"},
+  {stem:"accept",opts:["receive","admit","refuse","adopt","allow"],ans:2,ex:"accept は「受け入れる」。反対は「断る」です。<br>A receive（受け取る）／B admit（認める）／C refuse（断る）←正解／D adopt（採用する）／E allow（許す）"},
+  {stem:"borrow",opts:["steal","buy","pay","lend","return"],ans:3,ex:"borrow は「借りる」。反対は「貸す」です。<br>A steal（盗む）／B buy（買う）／C pay（払う）／D lend（貸す）←正解／E return（返す）<br>return は「物を返す」動作で、borrow と反対の「立場」ではありません。ひっかけに注意です。"},
+  {stem:"generous",opts:["kind","rich","honest","stingy","polite"],ans:3,ex:"generous は「気前のよい、心の広い」。反対は stingy（けちな）です。<br>A kind（親切な）／B rich（お金持ちの）／C honest（正直な）／D stingy（けちな）←正解／E polite（礼儀正しい）"}
+ ],
+ check:[
+  {stem:"arrive",opts:["reach","depart","stay","enter","visit"],ans:1,ex:"arrive は「到着する」。反対は depart（出発する）です。<br>A reach（着く）／B depart（出発する）←正解／C stay（とどまる）／D enter（入る）／E visit（訪ねる）"},
+  {stem:"public",opts:["common","private","open","social","national"],ans:1,ex:"public は「公の、みんなの」。反対は private（個人の、私的な）です。<br>A common（共通の）／B private（私的な）←正解／C open（開かれた）／D social（社会の）／E national（国の）"},
+  {stem:"attack",opts:["fight","invade","defend","shoot","challenge"],ans:2,ex:"attack は「攻撃する」。反対は defend（守る）です。<br>A fight（戦う）／B invade（侵略する）／C defend（守る）←正解／D shoot（撃つ）／E challenge（挑戦する）"}
+ ]
+},
+{
+ id:"eieiji", name:"③ 英英辞典", time:"演習 5問を約4分",
+ intro:"英語で書かれた説明文に、最も近い意味の単語を、A〜Eの中から1つ選ぶ問題です。",
+ point:[
+  "説明文の中の、大事な言葉（キーワード）を1〜2個つかみます。全部を訳そうとしなくて大丈夫です。",
+  "選択肢の単語を日本語にして、説明文のニュアンスと合うかどうかを確かめます。似た意味の語が並んでいるときは、「合うか、合わないか」で絞り込みましょう。",
+  "分からない単語が説明文に出てきても、あわてないでください。説明文のほかの部分と、選択肢の単語から、意味を推測できることが多いです。"
+ ],
+ tip:"【30秒で解く方法】説明文のキーワードを日本語にします。たとえば a feeling of being worried なら「心配な気持ち」です。次に、選択肢の中から「心配」に近い単語を探します。",
+ vocab:[["anxiety","不安"],["examine","調べる"],["salary","給料"],["improve","改善する"],["neighbor","隣人"],["claim","主張する"],["annual","年に一度の"],["flood","洪水"],["prevent","防ぐ"]],
+ example:{
+  stem:"a feeling of being worried about something that might happen", sub:"この説明に最も近い意味の語を選びなさい。",
+  opts:["anger","anxiety","shame","pride","joy"], ans:1,
+  ex:"worried（心配している）がキーワードです。「何かが起こるかもしれないという心配な気持ち」＝ anxiety（不安）。<br>A anger（怒り）／B anxiety（不安）←正解／C shame（恥）／D pride（誇り）／E joy（喜び）"
+ },
+ practice:[
+  {stem:"to look at something carefully in order to learn about it",opts:["ignore","borrow","examine","weave","guess"],ans:2,ex:"look at ... carefully（注意深く見る）がキーワードです。「調べる」＝ examine。<br>A ignore（無視する）／B borrow（借りる）／C examine（調べる）←正解／D weave（織る）／E guess（推測する）"},
+  {stem:"the money that a person earns regularly from a job",opts:["tax","price","debt","fee","salary"],ans:4,ex:"money ... earns regularly from a job（仕事から定期的に得るお金）＝ salary（給料）。<br>A tax（税金）／B price（値段）／C debt（借金）／D fee（料金）／E salary（給料）←正解"},
+  {stem:"to make something better by changing it",opts:["improve","reduce","reserve","remove","repeat"],ans:0,ex:"make something better（よりよくする）＝ improve（改善する）。<br>A improve（改善する）←正解／B reduce（減らす）／C reserve（予約する）／D remove（取り除く）／E repeat（くり返す）"},
+  {stem:"a person who lives next to you",opts:["guest","neighbor","stranger","relative","colleague"],ans:1,ex:"lives next to you（あなたの隣に住んでいる）＝ neighbor（隣人）。<br>A guest（客）／B neighbor（隣人）←正解／C stranger（知らない人）／D relative（親せき）／E colleague（同僚）"},
+  {stem:"to say that something is true without showing proof",opts:["deny","measure","invite","claim","refuse"],ans:3,ex:"say that something is true（本当だと言う）＋ without proof（証拠なしで）＝ claim（主張する）。<br>A deny（否定する）←反対の意味に近い／B measure（測る）／C invite（招く）／D claim（主張する）←正解／E refuse（断る）"}
+ ],
+ check:[
+  {stem:"happening once a year",opts:["monthly","daily","rare","sudden","annual"],ans:4,ex:"once a year（年に1回）＝ annual（年に一度の）。<br>A monthly（毎月の）／B daily（毎日の）／C rare（まれな）／D sudden（突然の）／E annual（年に一度の）←正解"},
+  {stem:"a large amount of water covering land that is usually dry",opts:["drought","flood","stream","pond","storm"],ans:1,ex:"large amount of water covering land（陸地をおおう大量の水）＝ flood（洪水）。<br>A drought（日照り）←反対の状態／B flood（洪水）←正解／C stream（小川）／D pond（池）／E storm（あらし）"},
+  {stem:"to stop something from happening",opts:["permit","produce","prevent","promise","prepare"],ans:2,ex:"stop something from happening（起こるのを止める）＝ prevent（防ぐ）。<br>A permit（許可する）／B produce（生み出す）／C prevent（防ぐ）←正解／D promise（約束する）／E prepare（準備する）"}
+ ]
+},
+{
+ id:"kuran", name:"④ 空欄補充", time:"演習 5問を約4分",
+ intro:"文中の（　）に入れる語として最も適切なものを、A〜Eの中から1つ選ぶ問題です。",
+ point:[
+  "日本語訳を先に読んで、英文のおおよその意味をつかみます。そのうえで（　）の前後を見て、熟語（セットで覚える表現）や文法のルールに合う語を選びます。",
+  "「〜するのをあきらめる」は give up のあとに動名詞（〜ing）が続く、のように、前後の語とのセットで決まる問題がよく出ます。",
+  "品詞（動詞・形容詞・副詞など）の形を選ぶ問題もあります。（　）の前に be動詞があるのか、あとに名詞があるのかを手がかりにしましょう。"
+ ],
+ tip:"【30秒で解く方法】（　）の直前の語と直後の語に注目します。「absent ( ) school」なら、absent from（〜を欠席して）というセットを思い出せるかどうかです。熟語は、まとめて覚えておきましょう。",
+ vocab:[["absent from 〜","〜を欠席している"],["give up -ing","〜するのをあきらめる"],["call off 〜","〜を中止する"],["be surprised at 〜","〜に驚く"],["whether 〜 or not","〜かどうか"],["年齢＋比較級 than","〜より…歳年上の"],["be worth -ing","〜する価値がある"],["ask 人 to 動詞","人に〜するよう頼む"]],
+ example:{
+  stem:"He was absent ( ) school because of a cold.", ja:"彼は風邪で学校を休んだ。", sub:"（　）に入る最も適切な語を選びなさい。",
+  opts:["in","from","at","to","by"], ans:1,
+  ex:"「〜を欠席している」は be absent from 〜 です。<br>A in／B from←正解／C at／D to／E by<br>from は「〜から離れて」のイメージです。「学校から離れている」→「欠席」と覚えましょう。"
+ },
+ practice:[
+  {stem:"She gave up ( ) a doctor.",ja:"彼女は医者になるのをあきらめた。",opts:["to become","become","becoming","became","to becoming"],ans:2,ex:"give up は、あとに動名詞（〜ing）が続きます。<br>give up becoming a doctor（医者になるのをあきらめる）。<br>to不定詞（to become）は、give up のあとには使えません。"},
+  {stem:"The game was ( ) off because of the rain.",ja:"雨のため、試合は中止になった。",opts:["taken","made","put","set","called"],ans:4,ex:"「〜を中止する」は call off 〜。受け身にして be called off（中止された）となります。<br>put off は「延期する」、take off は「脱ぐ、離陸する」で、意味がちがいます。"},
+  {stem:"He was greatly ( ) at the news.",ja:"彼はその知らせにとても驚いた。",opts:["surprise","surprising","surprisingly","surprised","to surprise"],ans:3,ex:"「〜に驚く」は be surprised at 〜。人が驚いた気持ちになるときは、-ed の形（surprised）を使います。<br>surprising は「（物事が）驚くべき」の意味で、人の気持ちには使いません。"},
+  {stem:"I don't know ( ) he will come or not.",ja:"私は彼が来るかどうか知らない。",opts:["whether","that","what","which","how"],ans:0,ex:"「〜かどうか」は whether。うしろの or not とセットで、whether ... or not の形になります。<br>that は「〜ということ」で、「かどうか」の意味にはなりません。"},
+  {stem:"She is two years ( ) than me.",ja:"彼女は私より2歳年上だ。",opts:["old","older","oldest","elder","the older"],ans:1,ex:"「〜より…」と比べるときは、比較級＋than の形です。two years older than me（私より2歳年上）。<br>elder も「年上の」ですが、than とは一緒に使えません。"}
+ ],
+ check:[
+  {stem:"This book is worth ( ).",ja:"この本は読む価値がある。",opts:["read","to read","being read","reading","to be read"],ans:3,ex:"「〜する価値がある」は be worth -ing。worth のあとには動名詞（reading）が続きます。<br>to不定詞や受け身の形は使いません。"},
+  {stem:"He asked me ( ) him.",ja:"彼は私に手伝ってくれるよう頼んだ。",opts:["help","helping","helped","for help","to help"],ans:4,ex:"「人に〜するよう頼む」は ask 人 to 動詞の原形。asked me to help him となります。<br>for help を使うなら、He asked me for help.（私に助けを求めた）の形になり、うしろに him は続きません。"},
+  {stem:"I lost the watch ( ) I bought last week.",ja:"私は先週買った時計をなくした。",opts:["who","what","which","where","whose"],ans:2,ex:"the watch（物）を説明する関係代名詞は which（または that）です。<br>who は人に使います。what は先行詞（the watch）を取らず、where は場所に使います。"}
+ ]
+},
+{
+ id:"chobun", name:"⑤ 長文読解", time:"例題2問、演習18問、確認10問（全30問）",
+ intro:"英文を読んで、設問に答える問題です。「内容に合う答えを選ぶ形式」と「正しい文の組み合わせを選ぶ形式」の2種類が中心です。",
+ point:[
+  "長文を最初から全部読む必要はありません。先に設問と選択肢を読み、「何を探すか」を決めてから、本文でその部分を探します。",
+  "ほとんどの問題は、設問や選択肢の言葉と、本文の言葉が「同じか、言い換えか」を確かめれば解けます。同じ意味なら○、ちがっていれば×です。",
+  "「①〜③のうち正しいものを選ぶ」形式では、①②③を1つずつ本文と照らし合わせて、○か×を決めます。そのあと、○の組み合わせと同じ選択肢を選びます。"
+ ],
+ tip:"【1分で解く方法】設問の中の単語（例：older people, worry）を探します。本文の中で同じ単語がある場所を見つけたら、その前後1〜2文を読めば答えが出ます。",
+ vocab:[["worry","心配する"],["complain","不満を言う"],["survey","調査"],["concentrate","集中する"],["pollen","花粉"],["chemical","化学物質"],["cost","費用"],["worth 〜","〜の価値がある"]],
+ example:{
+  passage:"ex", multi:[
+   {stem:"What do some older people worry about?",opts:["That libraries will become too noisy.","That books will disappear.","That cafés will close.","That younger visitors will stop coming.","That librarians will be too busy."],ans:0,ex:"設問の older people, worry を本文で探します。最後の文に「年配の人の中には、図書館が騒がしくなりすぎることを心配する人がいる」とあります。<br>答えは A（図書館がうるさくなりすぎること）です。"},
+   {stem:"Which of the following is true of the passage?",list:["In the past, libraries were used only for reading and borrowing books.","All libraries have removed their silent areas.","Younger people use libraries only to borrow books."],six:true,ans:0,ex:"① 本文2文目と一致します（○）。<br>② 最後の文で、多くの図書館は静かなエリアを「残している」とあるので×です。<br>③ 4文目に、若者は「本を借りるだけでなく、友達に会い、一緒に勉強するためにも」来るとあるので×です。<br>○は①だけなので、答えは A（①のみ）です。"}
+  ]
+ },
+ practice:[
+  {group:"p1",stem:"Why do some residents complain about bike-sharing?",opts:["Bicycles are too expensive to rent.","Bicycles are often left in the wrong places.","Stations are too crowded.","Trains have become more crowded.","Users do not take photos."],ans:1,ex:"設問の residents, complain を本文で探します。4文目に「自転車がお店の前などの、まちがった場所に置かれることが多い」とあります。<br>答えは B です。"},
+  {group:"p1",stem:"Which of the following are true of the passage?",list:["Users must return the bicycle to the station where they rented it.","City officials think the services help to reduce traffic jams.","Companies ask users to take a photo when they return the bicycle."],six:true,ans:5,ex:"① 2文目に「ある場所で借りて、別の場所で返せる」とあるので×です。<br>② 3文目と一致します（○）。<br>③ 最後の文と一致します（○）。<br>○は②と③なので、答えは F（②と③）です。"},
+  {group:"p2",stem:"What was the main reason that many students slept less than seven hours?",opts:["Too much homework","Using smartphones late at night","Early club activities","Noise at home","Part-time jobs"],ans:1,ex:"3文目に「主な理由は宿題ではなく、夜遅くのスマートフォンの使用だった」とあります。<br>答えは B です。A（宿題）は、本文で否定されています。"},
+  {group:"p2",stem:"Which of the following are true of the passage?",list:["More than half of the students slept less than seven hours on school days.","Homework was the main reason for the lack of sleep.","Some schools have started lessons later in the morning."],six:true,ans:4,ex:"① 2文目と一致します（○）。<br>② 3文目で「宿題ではなく」とあるので×です。<br>③ 最後の文と一致します（○）。<br>○は①と③なので、答えは E（①と③）です。"},
+  {group:"p3",stem:"What do some farmers do to help bees?",opts:["They stop growing fruit.","They build small houses for bees.","They use more chemicals.","They leave strips of wild flowers beside their fields.","They sell honey at low prices."],ans:3,ex:"設問の farmers, help bees を本文で探します。最後の文に「畑のそばに、野の花の細長い帯状の土地を残す」とあります。<br>答えは D です。"},
+  {group:"p3",stem:"Which of the following are true of the passage?",list:["Bees help plants to produce fruit by carrying pollen.","Scientists are sure that chemicals are the only cause of the fall in the number of bees.","Some farmers leave wild flowers beside their fields for bees."],six:true,ans:4,ex:"① 2文目と一致します（○）。<br>② 4文目に「原因かもしれない（may be the cause）」とあり、「化学物質だけ」とも「確信している」とも書かれていないので×です。<br>③ 最後の文と一致します（○）。<br>○は①と③なので、答えは E（①と③）です。"},
+  {group:"p4",stem:"What did the study in one city find?",opts:["The use of plastic bags fell by more than 70 percent.","The use of plastic bags doubled.","Shops earned much more money.","Customers stopped shopping.","The city had no waste."],ans:0,ex:"3文目に「プラスチックぶくろの使用が、最初の1年で70パーセント以上減った」とあります。<br>答えは A です。"},
+  {group:"p4",stem:"Which of the following are true of the passage?",list:["Supporters think that charging for bags helps to reduce waste.","All shop owners welcome the new system.","The city government will stop the system after two years."],six:true,ans:0,ex:"① 2文目と一致します（○）。<br>② 4文目に「店主の中には、客が買い物を減らすことを心配する人がいる」とあるので、「全員が歓迎」は×です。<br>③ 最後の文は「今後2年間、売り上げを注意深く見る」という内容です。「やめる」とは書かれていないので×です。<br>○は①だけなので、答えは A（①のみ）です。"},
+  {group:"p5",stem:"Why do some students find online classes difficult?",opts:["Online lectures are too short.","They have no computers at home.","It is hard to keep their motivation when studying alone.","The lectures are too expensive.","Teachers do not answer questions."],ans:2,ex:"3文目に「家で一人で勉強すると、やる気を保つのが難しい」とあります。<br>答えは C です。"},
+  {group:"p5",stem:"Which of the following are true of the passage?",list:["Online lectures can be watched only at fixed times.","One university created small online groups for discussion.","Students in the groups finished more homework."],six:true,ans:5,ex:"① 2文目に「いつでも、どこからでも見られる」とあるので×です。<br>② 4文目と一致します（○）。<br>③ 最後の文と一致します（○）。<br>○は②と③なので、答えは F（②と③）です。"},
+  {group:"p6",stem:"What happened to the village over thirty years?",opts:["Its fishing industry became larger.","It lost half of its population.","It became a large city.","Its festival was closed.","Its fish became more expensive."],ans:1,ex:"2文目に「30年間で、人口の半分を失った」とあります。<br>答えは B です。"},
+  {group:"p6",stem:"Which of the following are true of the passage?",list:["Young people left the village for the cities.","The festival is held in spring.","Some young families have moved back to the village."],six:true,ans:4,ex:"① 2文目と一致します（○）。<br>② 3文目に every autumn（毎年秋）とあるので×です。<br>③ 最後の文と一致します（○）。<br>○は①と③なので、答えは E（①と③）です。"}
+,
+  {group:"p7",stem:"What did a group of neighbors do?",opts:["They opened a vegetable shop.","They turned an empty lot into a community garden.","They built a new school.","They started a farming company.","They cleaned a river."],ans:1,ex:"1文目に「近所の人々のグループが、空き地を共同菜園に変えた」とあります。<br>答えは B です。"},
+  {group:"p7",stem:"Which of the following are true of the passage?",list:["People pay a small yearly fee to grow vegetables in the garden.","The retired teacher has made many friends in the past year.","The garden is closed to school children."],six:true,ans:3,ex:"① 2文目と一致します（○）。<br>② 4文目に「この1年で、その前の10年より多くの友達ができた」とあるので○です。<br>③ 最後の文に「地元の小学生を招く予定」とあり、「小学生には開かれていない」とは書かれていないので×です。<br>○は①と②なので、答えは D（①と②）です。"},
+  {group:"p8",stem:"Why are convenience stores important in small towns?",opts:["They sell the cheapest food in Japan.","They are open only in the morning.","They provide jobs for young people.","They may be the only place where older residents can buy daily goods.","They have the largest parking lots."],ans:3,ex:"3文目に「ほかの店が閉まった小さな町では、高齢の住民が日用品を買える唯一の場所かもしれない」とあります。<br>答えは D です。"},
+  {group:"p8",stem:"Which of the following are true of the passage?",list:["Convenience stores in Japan only sell food and drinks.","Some stores deliver lunch boxes to people who cannot leave their homes.","Store managers say that the services are not useful."],six:true,ans:1,ex:"① 1文目に「食べ物や飲み物を売るだけではない」とあるので×です。<br>② 4文目と一致します（○）。<br>③ 最後の文で、店長たちは「生き残る助けになる」と言っているので、「役に立たない」は×です。<br>○は②だけなので、答えは B（②のみ）です。"},
+  {group:"p9",stem:"What have some young people started to do?",opts:["They make their own clothes.","They give clothes to friends.","They wear the same clothes every day.","They sell new clothes at school.","They buy second-hand clothes at online shops."],ans:4,ex:"3文目に「インターネットのお店で中古の服を買い始めた若い人たちがいる」とあります。<br>答えは E です。"},
+  {group:"p9",stem:"Which of the following are true of the passage?",list:["Many people discard clothes after wearing them only a few times.","Producing and throwing away many clothes is good for the environment.","About one in three people in their twenties bought used clothes in the past year."],six:true,ans:4,ex:"① 1文目と一致します（○）。<br>② 2文目に「環境によくない」とあるので×です。<br>③ 4文目と一致します（○）。<br>○は①と③なので、答えは E（①と③）です。"}
+ ],
+ check:[
+  {group:"c1",stem:"Why did many older residents stop going out?",opts:["Shops were closed down.","Buses were too expensive.","The nearest shop was far from their homes.","They were afraid of the hospital.","Family members refused to help."],ans:2,ex:"2文目に「いちばん近いお店が家から2キロ離れていたため」とあります。<br>答えは C です。"},
+  {group:"c1",stem:"What do the town officials believe?",opts:["The cost of the service is worth paying.","The service should be stopped soon.","Older people prefer to stay at home.","The service is too expensive for the town.","Other towns should pay for the service."],ans:0,ex:"4文目に officials believe the cost is worth it（費用に見合う価値があると考えている）とあります。<br>答えは A です。"},
+  {group:"c1",stem:"Which of the following are true of the passage?",list:["The bus service is for people over 70.","Older residents still need family members to take them to the hospital.","Other towns are planning similar services."],six:true,ans:4,ex:"① 1文目と一致します（○）。<br>② 3文目に「家族に送ってもらわなくても病院に行ける」とあるので×です。<br>③ 最後の文と一致します（○）。<br>○は①と③なので、答えは E（①と③）です。"},
+  {group:"c2",stem:"What do students do in many elementary schools in Japan?",opts:["They bring lunch from home every day.","They serve the food and clean up after lunch.","They choose the menu with the teacher.","They eat in a separate room.","They pay for the food with their own money."],ans:1,ex:"2文目に「生徒が、クラスメートに食べ物を配り、あとかたづけをする」とあります。<br>答えは B です。"},
+  {group:"c2",stem:"What do teachers say about this system?",opts:["It teaches children to cooperate and to respect others.","It makes lunch time too long.","It is too difficult for young children.","It saves a lot of money.","It should be stopped."],ans:0,ex:"3文目に「協力すること、食事を用意してくれる人を尊重することを教える」とあります。<br>答えは A です。"},
+  {group:"c2",stem:"Which of the following are true of the passage?",list:["In many Japanese schools, cafeteria staff do all the work.","Some foreign visitors are surprised by the system.","Teachers think the system is a waste of time."],six:true,ans:1,ex:"① 外国では cafeteria staff が全部やる、とあります。日本の学校の話ではないので×です。<br>② 最後の文と一致します（○）。<br>③ 先生は協力や尊重を教えると考えており、「時間のむだ」とは書かれていないので×です。<br>○は②だけなので、答えは B（②のみ）です。"},
+  {group:"c3",stem:"Why do many workers like working from home?",opts:["Their salaries have become higher.","They have more meetings with managers.","They can save time because they do not commute every day.","They do not have to talk to anyone.","Their offices have become larger."],ans:2,ex:"2文目に「毎日通勤する必要がなくなったので、時間が節約できる」とあります。<br>答えは C です。"},
+  {group:"c3",stem:"Which of the following are true of the passage?",list:["Some companies allow employees to work from home some days of the week.","Workers must still go to the office every day.","Managers have no worries about communication."],six:true,ans:0,ex:"① 1文目と一致します（○）。<br>② 2文目に「毎日通勤する必要がなくなった」とあるので×です。<br>③ 3文目に「管理職の中には心配する人もいる」とあるので×です。<br>○は①だけなので、答えは A（①のみ）です。"},
+  {group:"c4",stem:"What did the survey find about children who read every day?",opts:["They sleep longer than other children.","They tend to do better in school.","They play more sports.","They watch less television.","They have more friends."],ans:1,ex:"1文目に「毎日本を読む子どもは、学校の成績がよい傾向がある」とあります。<br>答えは B です。"},
+  {group:"c4",stem:"Which of the following are true of the passage?",list:["Researchers say that reading makes difficult ideas harder to understand.","About 40 percent of the students read many books outside school.","Some schools have started a ten-minute reading time before the first lesson."],six:true,ans:2,ex:"① 2文目に「難しい考えをより簡単に理解する助けになる」とあるので×です。<br>② 3文目に、約40パーセントは1か月に「まったく本を読まなかった」とあるので×です。<br>③ 最後の文と一致します（○）。<br>○は③だけなので、答えは C（③のみ）です。"}
+ ]
+}
+];
+
+
+/* ===== 発音（ブラウザの音声読み上げ。英語の女性の声を優先して選びます） ===== */
+let femaleVoice=null;
+function pickVoice(){
+  if(!("speechSynthesis" in window)) return null;
+  const vs=speechSynthesis.getVoices().filter(v=>/^en(-|_)/i.test(v.lang));
+  if(!vs.length) return null;
+  const prefer=["Samantha","Jenny","Aria","Zira","Google US English","Karen","Moira","Tessa","Victoria","Allison","Ava","Susan","Serena","Female"];
+  for(const n of prefer){const v=vs.find(x=>x.name.indexOf(n)>=0&&/en(-|_)US/i.test(x.lang))||vs.find(x=>x.name.indexOf(n)>=0);if(v)return v;}
+  return vs.find(x=>/en(-|_)US/i.test(x.lang))||vs[0];
+}
+if("speechSynthesis" in window){speechSynthesis.onvoiceschanged=()=>{femaleVoice=pickVoice();};femaleVoice=pickVoice();}
+function speak(text,el){
+  if(!("speechSynthesis" in window)){alert("このブラウザは音声読み上げに対応していません。");return;}
+  const synth=speechSynthesis;
+  synth.cancel();
+  document.querySelectorAll(".spk.on").forEach(x=>x.classList.remove("on"));
+  if(el)el.classList.add("on");
+  const parts=(text.match(/[^.!?]+[.!?]*\s*/g)||[text]).map(t=>t.trim()).filter(t=>t);
+  const v=femaleVoice||(femaleVoice=pickVoice());
+  /* cancel直後のspeakが無視される端末があるため、少し待ってから読み上げる */
+  setTimeout(()=>{
+    try{synth.resume();}catch(e){}
+    parts.forEach((t,i)=>{
+      const u=new SpeechSynthesisUtterance(t);
+      if(v)u.voice=v;
+      u.lang="en-US";u.rate=0.9;u.pitch=1.15;
+      if(i===parts.length-1&&el){u.onend=u.onerror=()=>el.classList.remove("on");}
+      synth.speak(u);
+    });
+  },120);
+}
+function spk(text){return `<span class="spk" role="button" tabindex="0" title="発音を聞く" data-say="${encodeURIComponent(text)}">🔊</span>`;}
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".spk");if(!t)return;e.stopPropagation();e.preventDefault();speak(decodeURIComponent(t.dataset.say),t);},true);
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("spk")){e.preventDefault();speak(decodeURIComponent(e.target.dataset.say),e.target);}});
+function sayText(t){return t.replace(/\(\s*\)/g," blank ");}
+function doneSentence(p,q){
+  if(p.id!=="kuran"||!q.stem) return "";
+  const full=q.stem.replace(/\(\s*\)/,q.opts[q.ans]);
+  return `<br><span class="mini">完成した文：</span>${esc(full)}${spk(full)}`;
+}
+
+
+/* ===== 長文読解：問題文・選択肢の和訳 ===== */
+const QTR={
+ ex:[
+  {s:"年配の人の中には、何を心配する人がいますか。",o:["図書館が騒がしくなりすぎること。","本がなくなってしまうこと。","カフェが閉店すること。","若い来館者が来なくなること。","司書が忙しすぎること。"]},
+  {s:"本文の内容と合っているものはどれですか。",l:["以前、図書館は本を読んだり借りたりするためだけに使われていた。","すべての図書館が、静かなエリアをなくした。","若い人は、本を借りるためだけに図書館を使う。"]}],
+ pr:[
+  {s:"なぜ住民の中には、シェア自転車に不満を言う人がいるのですか。",o:["自転車を借りる料金が高すぎる。","自転車がまちがった場所に置かれることが多い。","駅が混みすぎている。","電車がより混雑するようになった。","利用者が写真を撮らない。"]},
+  {s:"次のうち、本文の内容と合っているものはどれですか。",l:["利用者は、借りた駅に自転車を返さなければならない。","市の職員は、このサービスが交通渋滞を減らす助けになると考えている。","会社は、自転車を返すときに利用者に写真を撮るよう求めている。"]},
+  {s:"多くの生徒が7時間未満しか眠らなかった主な理由は何でしたか。",o:["宿題が多すぎること","夜遅くにスマートフォンを使うこと","朝早い部活動","家の中の騒音","アルバイト"]},
+  {s:"次のうち、本文の内容と合っているものはどれですか。",l:["平日に7時間未満しか眠らない生徒が、半数以上いた。","宿題が、睡眠不足の主な理由だった。","朝の授業の開始を遅らせた学校がある。"]},
+  {s:"農家の中には、ミツバチを助けるために何をしている人がいますか。",o:["果物を育てるのをやめる。","ミツバチのための小さな家を建てる。","より多くの化学物質を使う。","畑のそばに、野の花の細長い土地を残す。","ハチミツを安い値段で売る。"]},
+  {s:"次のうち、本文の内容と合っているものはどれですか。",l:["ミツバチは花粉を運ぶことで、植物が実をつける助けをしている。","科学者たちは、化学物質がミツバチの減少の唯一の原因だと確信している。","農家の中には、ミツバチのために畑のそばに野の花を残している人がいる。"]},
+  {s:"ある都市の調査で、何が分かりましたか。",o:["レジ袋の使用が70パーセント以上減った。","レジ袋の使用が2倍になった。","店の収入がずっと増えた。","客が買い物をやめた。","その市にはごみがなくなった。"]},
+  {s:"次のうち、本文の内容と合っているものはどれですか。",l:["支持者たちは、レジ袋を有料にするとごみを減らす助けになると考えている。","すべての店主が、新しい制度を歓迎している。","市は、2年後にこの制度をやめる。"]},
+  {s:"なぜオンライン授業が難しいと感じる学生がいるのですか。",o:["オンライン講義が短すぎる。","家にコンピューターがない。","一人で勉強するとやる気を保つのが難しい。","講義の料金が高すぎる。","教師が質問に答えてくれない。"]},
+  {s:"次のうち、本文の内容と合っているものはどれですか。",l:["オンライン講義は、決まった時間にしか見られない。","ある大学が、話し合いのための小さなオンライングループをつくった。","グループの学生は、より多くの宿題を終えた。"]},
+  {s:"30年の間に、その村に何が起こりましたか。",o:["漁業が大きくなった。","人口の半分を失った。","大きな都市になった。","祭りが中止された。","魚の値段が高くなった。"]},
+  {s:"次のうち、本文の内容と合っているものはどれですか。",l:["若い人たちは、村を出て都市へ行った。","祭りは春に開かれる。","何組かの若い家族が、村へ戻ってきた。"]},
+  {s:"近所の人々のグループは、何をしましたか。",o:["野菜の店を開いた。","空き地を共同菜園に変えた。","新しい学校を建てた。","農業の会社を始めた。","川をそうじした。"]},
+  {s:"次のうち、本文の内容と合っているものはどれですか。",l:["人々は、菜園で野菜を育てるために少額の年会費を払う。","元教師は、この1年で多くの友達ができた。","その菜園は、小学生には開かれていない。"]},
+  {s:"なぜコンビニは小さな町で重要なのですか。",o:["日本でいちばん安い食べ物を売っている。","午前中しか開いていない。","若い人に仕事を提供している。","高齢の住民が日用品を買える唯一の場所かもしれない。","いちばん大きな駐車場がある。"]},
+  {s:"次のうち、本文の内容と合っているものはどれですか。",l:["日本のコンビニは、食べ物と飲み物しか売っていない。","外出できない人にお弁当を届けている店がある。","店長たちは、こうしたサービスは役に立たないと言っている。"]},
+  {s:"何人かの若い人たちは、何をし始めましたか。",o:["自分で服を作る。","友達に服をあげる。","毎日同じ服を着る。","学校で新しい服を売る。","インターネットのお店で中古の服を買う。"]},
+  {s:"次のうち、本文の内容と合っているものはどれですか。",l:["多くの人が、数回着ただけで服を捨てる。","たくさんの服を作って捨てることは、環境によい。","20代の約3人に1人が、過去1年に中古の服を買った。"]}],
+ ck:[
+  {s:"なぜ多くの高齢の住民は、外出しなくなったのですか。",o:["店が閉店した。","バスの料金が高すぎた。","いちばん近い店が、家から遠かった。","病院をこわがっていた。","家族が手伝うのを断った。"]},
+  {s:"町の職員は何を信じていますか。",o:["このサービスの費用は、払う価値がある。","このサービスは、すぐにやめるべきだ。","高齢者は、家にいるほうが好きだ。","このサービスは、町にとって高すぎる。","ほかの町が、このサービスの費用を払うべきだ。"]},
+  {s:"次のうち、本文の内容と合っているものはどれですか。",l:["このバスのサービスは、70歳以上の人のためのものである。","高齢の住民は、病院に行くのに今も家族に送ってもらう必要がある。","ほかの町も、似たサービスを計画している。"]},
+  {s:"日本の多くの小学校で、生徒は何をしますか。",o:["毎日、家から昼食を持ってくる。","食べ物を配り、昼食のあとにあとかたづけをする。","先生と一緒にメニューを選ぶ。","別の部屋で食べる。","自分のお金で、食べ物の代金を払う。"]},
+  {s:"教師たちは、この制度について何と言っていますか。",o:["子どもたちに、協力することと他の人を尊重することを教える。","昼食の時間が長くなりすぎる。","幼い子どもには難しすぎる。","多くのお金の節約になる。","やめるべきだ。"]},
+  {s:"次のうち、本文の内容と合っているものはどれですか。",l:["日本の多くの学校では、食堂の職員がすべての仕事をしている。","外国から来た訪問者の中には、この制度に驚く人もいる。","教師たちは、この制度は時間のむだだと考えている。"]},
+  {s:"なぜ多くの働く人は、在宅勤務を好むのですか。",o:["給料が高くなったから。","管理職との会議が増えたから。","毎日通勤しなくてよいので、時間を節約できるから。","だれとも話さなくてよいから。","会社の事務所が広くなったから。"]},
+  {s:"次のうち、本文の内容と合っているものはどれですか。",l:["週のうち何日か、従業員に在宅勤務を認めている会社がある。","働く人は、今も毎日会社に行かなければならない。","管理職は、意思の疎通について何も心配していない。"]},
+  {s:"毎日本を読む子どもについて、調査で何が分かりましたか。",o:["ほかの子どもより長く眠る。","学校の成績がよい傾向がある。","よりスポーツをする。","テレビを見る時間が短い。","友達が多い。"]},
+  {s:"次のうち、本文の内容と合っているものはどれですか。",l:["研究者たちは、読書によって難しい考えが理解しにくくなると言っている。","約40パーセントの子どもが、学校以外でたくさん本を読んでいる。","1時間目の前に10分間の読書の時間を始めた学校がある。"]}]
+};
+(function(){const c=PATTERNS[4];
+ c.example.multi.forEach((q,i)=>q.tr=QTR.ex[i]);
+ c.practice.forEach((q,i)=>q.tr=QTR.pr[i]);
+ c.check.forEach((q,i)=>q.tr=QTR.ck[i]);})();
+function qtrBlock(q){
+  const t=q.tr; if(!t) return "";
+  let h=`<b>問題：</b>${esc(t.s)}<br>`;
+  if(t.l) h+=t.l.map((x,i)=>`${"①②③"[i]} ${esc(x)}`).join("<br>");
+  if(t.o) h+=t.o.map((x,i)=>`${L[i]}　${esc(x)}`).join("<br>");
+  return `<div style="margin-top:6px"><button class="sub trbtn" data-label="問題文・選択肢の和訳を見る">問題文・選択肢の和訳を見る</button></div><div class="trbox" hidden>${h}</div>`;
+}
+
+/* ===== 進捗の保存（使えない環境でも動くようにする） ===== */
+function loadProg(){try{return JSON.parse(localStorage.getItem("gamba_spi_eng")||"{}")}catch(e){return {}}}
+function saveProg(p){try{localStorage.setItem("gamba_spi_eng",JSON.stringify(p))}catch(e){}}
+let prog=loadProg();
+
+/* ===== 画面づくり ===== */
+const nav=document.getElementById("nav"), main=document.getElementById("main");
+let current=0;
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+function optsOf(q){
+  if(q.six) return TRUE6;
+  return q.opts;
+}
+
+function renderQuestion(q,idx,kind,pid){
+  const pat=PATTERNS[pid].id;
+  const o=optsOf(q);
+  const long=q.six?false:(q.opts.some(t=>t.length>22));
+  const optSpk=!q.six&&pat!=="chobun";
+  let h=`<div class="q" data-kind="${kind}" data-i="${idx}">`;
+  h+=`<div class="stem"><span class="qn">${idx+1}</span>${esc(q.stem)}${spk(sayText(q.stem))}</div>`;
+  if(q.ja) h+=`<div class="ja">${esc(q.ja)}</div>`;
+  if(q.list){h+=`<div class="en">`+q.list.map((t,i)=>`${"①②③"[i]} ${esc(t)}`).join("<br>")+`</div>`;}
+  h+=(pat==="eieiji"?defBlock(q.stem):qtrBlock(q));
+  h+=`<div class="opts ${long?"long":""}">`+o.map((t,i)=>`<button class="opt" data-k="${i}">${L[i]}　${esc(t)}${optSpk?spk(t):""}</button>`).join("")+`</div>`;
+  h+=`<div class="ex"></div></div>`;
+  return h;
+}
+
+function buildPattern(p,pi){
+  let h=`<section class="pat" id="pat${pi}">`;
+  h+=`<div class="card"><h2>${p.name}</h2><p>${p.intro}</p><div class="mini">目安：${p.time}</div></div>`;
+  h+=`<div class="card point"><h2>ポイント</h2><ul>`+p.point.map(t=>`<li>${t}</li>`).join("")+`</ul><div class="tip">${p.tip}</div></div>`;
+  h+=`<div class="card"><h2>覚えておきたい語句</h2><table class="v"><tr><th>英語</th><th>意味</th></tr>`+p.vocab.map(v=>`<tr><td>${esc(v[0])}</td><td>${esc(v[1])}</td></tr>`).join("")+`</table></div>`;
+  /* 例題 */
+  h+=`<div class="card"><h2>例題</h2><div class="mini">${p.example.sub||"設問に答えなさい。"}</div>`;
+  if(p.example.passage){
+    h+=`${passBlock(p.example.passage)}`;
+    h+=p.example.multi.map((q,i)=>renderQuestion(q,i,"ex"+pi,pi)).join("");
+  }else{
+    h+=renderQuestion(p.example,0,"ex"+pi,pi);
+  }
+  h+=`</div>`;
+  /* 演習 */
+  h+=`<div class="card"><h2>実践演習（${p.practice.length}問）</h2><div class="mini">答えを選ぶと、すぐに正解と解説が出ます。</div>`;
+  let lastG=null;
+  p.practice.forEach((q,i)=>{
+    if(q.group&&q.group!==lastG){h+=`${passBlock(q.group)}`;lastG=q.group}
+    h+=renderQuestion(q,i,"pr"+pi,pi);
+  });
+  h+=`<div class="score" id="prScore${pi}"></div></div>`;
+  /* 総合確認 */
+  h+=`<div class="card"><h2>総合確認（${p.check.length}問）</h2>
+   <div class="mini">答えを選ぶと、すぐに正解と解説が出ます。正解すると花吹雪が舞います。</div>
+   <div id="ckWrap${pi}"></div></div>`;
+  h+=`</section>`;
+  return h;
+}
+
+function buildNav(){
+  nav.innerHTML=PATTERNS.map((p,i)=>`<button data-p="${i}" class="${i===current?"on":""}">${p.name}<span class="dot ${prog[p.id]?"done":""}"></span></button>`).join("")+`<button data-p="v" class="${current==="v"?"on":""}">📖 単語一覧</button><button data-p="d" class="${current==="d"?"on":""}">🎯 単語ドリル</button><button data-p="k" class="${current==="k"?"on":""}">🔖 覚える単語</button><button data-p="w" class="${current==="w"?"on":""}">🔁 まちがい復習${wrongCount()?"（"+wrongCount()+"）":""}</button>`;
+  nav.querySelectorAll("button").forEach(b=>b.onclick=()=>{const p=b.dataset.p;show(p==="v"||p==="d"||p==="k"||p==="w"?p:+p)});
+}
+
+function show(i){
+  stopTimers();closePop();
+  current=i;
+  document.querySelectorAll("section.pat").forEach(s=>s.classList.remove("show"));
+  buildNav();
+  if(i==="v"){document.getElementById("patV").classList.add("show");renderVocab();}
+  else if(i==="d"){document.getElementById("patD").classList.add("show");renderDrillHead();}
+  else if(i==="k"){document.getElementById("patK").classList.add("show");renderK();}
+  else if(i==="w"){document.getElementById("patW").classList.add("show");renderW();}
+  else{document.getElementById("pat"+i).classList.add("show");setupCheck(i);}
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ===== 答え合わせ（例題・演習） ===== */
+function questionList(p,kind){
+  if(kind.startsWith("ex")) return p.example.multi||[p.example];
+  if(kind.startsWith("pr")) return p.practice;
+  return p.check;
+}
+
+function attachInstant(pi){
+  const p=PATTERNS[pi];
+  const sec=document.getElementById("pat"+pi);
+  ["ex","pr"].forEach(pre=>{
+    const kind=pre+pi;
+    const qs=questionList(p,kind);
+    sec.querySelectorAll(`.q[data-kind="${kind}"]`).forEach(div=>{
+      const q=qs[+div.dataset.i];
+      div.querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>{
+        if(div.dataset.done) return;
+        div.dataset.done="1";
+        const k=+btn.dataset.k;
+        div.querySelectorAll(".opt").forEach(b=>{b.classList.add("locked");const bi=+b.dataset.k;if(bi===q.ans)b.classList.add("ok");else if(bi===k)b.classList.add("ng");});
+        const ex=div.querySelector(".ex");
+        ex.innerHTML=`<span class="r ${k===q.ans?"ok":"ng"}">${k===q.ans?"正解です！":"ざんねん。正解は "+L[q.ans]+" です。"}</span><br>${q.ex}${doneSentence(p,q)}`;
+        ex.classList.add("show");
+        if(k===q.ans) confetti(btn);
+        if(pre==="pr") updatePrScore(pi);
+      });
+    });
+  });
+}
+
+function updatePrScore(pi){
+  const sec=document.getElementById("pat"+pi);
+  const divs=sec.querySelectorAll(`.q[data-kind="pr${pi}"]`);
+  let done=0,ok=0;
+  divs.forEach(d=>{if(d.dataset.done){done++;if(d.querySelector(".opt.ng")===null)ok++;}});
+  const el=document.getElementById("prScore"+pi);
+  el.textContent=done===divs.length?`演習の結果：${ok} / ${divs.length} 問正解`:`${done} / ${divs.length} 問 解答済み`;
+}
+
+/* ===== 総合確認（タイマー・採点） ===== */
+let timers={};
+function stopTimers(){try{speechSynthesis.cancel()}catch(e){}Object.values(timers).forEach(t=>clearInterval(t));timers={};}
+
+function setupCheck(pi){
+  const p=PATTERNS[pi];
+  const wrap=document.getElementById("ckWrap"+pi);
+  let lastG=null,h="";
+  p.check.forEach((q,i)=>{
+    if(q.group&&q.group!==lastG){h+=`${passBlock(q.group)}`;lastG=q.group}
+    h+=renderQuestion(q,i,"ck"+pi,pi);
+  });
+  h+=`<div style="margin-top:12px"><button class="sub" id="ckRe${pi}">やり直す</button></div><div class="score" id="ckScore${pi}"></div>`;
+  wrap.innerHTML=h;
+  const divs=wrap.querySelectorAll(".q");
+  divs.forEach(div=>{
+    const q=p.check[+div.dataset.i];
+    div.querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>{
+      if(div.dataset.done) return;
+      div.dataset.done="1";
+      const k=+btn.dataset.k;
+      div.querySelectorAll(".opt").forEach(b=>{b.classList.add("locked");const bi=+b.dataset.k;if(bi===q.ans)b.classList.add("ok");else if(bi===k)b.classList.add("ng");});
+      const ex=div.querySelector(".ex");
+      ex.innerHTML=`<span class="r ${k===q.ans?"ok":"ng"}">${k===q.ans?"正解です！":"ざんねん。正解は "+L[q.ans]+" です。"}</span><br>${q.ex}${doneSentence(p,q)}`;
+      ex.classList.add("show");
+      if(k===q.ans) confetti(btn);
+      let done=0,ok=0;
+      divs.forEach(d=>{if(d.dataset.done){done++;if(d.querySelector(".opt.ng")===null)ok++;}});
+      const el=document.getElementById("ckScore"+pi);
+      el.textContent=done===divs.length?`総合確認の結果：${ok} / ${divs.length} 問正解`+(ok===divs.length?"　よくできました！":"　まちがえた問題の解説を読んで、もう一度やってみましょう。"):`${done} / ${divs.length} 問 解答済み`;
+      if(done===divs.length&&ok===divs.length){prog[p.id]=true;saveProg(prog);buildNav();confetti(btn,true);}
+    });
+  });
+  document.getElementById("ckRe"+pi).onclick=()=>{setupCheck(pi);};
+}
+
+/* ===== 花吹雪 ===== */
+function confetti(from,big){
+  try{
+    const cv=document.createElement("canvas");
+    cv.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999";
+    const W=cv.width=innerWidth,H=cv.height=innerHeight;
+    document.body.appendChild(cv);
+    const ctx=cv.getContext("2d");
+    const r=from&&from.getBoundingClientRect?from.getBoundingClientRect():null;
+    const ox=r?r.left+r.width/2:W/2, oy=r?Math.min(Math.max(r.top,40),H-40):H/3;
+    const cols=["#ffb7c5","#ff8fab","#ffd6e0","#ffffff","#ffd166","#9bdeac","#a0c4ff"];
+    const n=big?150:70, ps=[];
+    for(let i=0;i<n;i++){
+      const ang=Math.random()*Math.PI*2, sp=(big?7:5)*Math.random()+2;
+      ps.push({x:big?Math.random()*W:ox,y:big?-10-Math.random()*H*0.4:oy,vx:big?(Math.random()-.5)*3:Math.cos(ang)*sp,vy:big?2+Math.random()*3:Math.sin(ang)*sp-4,
+        s:6+Math.random()*7,rot:Math.random()*6.28,vr:(Math.random()-.5)*.25,c:cols[i%cols.length],ph:Math.random()*6.28,petal:Math.random()<.7});
+    }
+    let t=0;
+    (function f(){
+      t++;ctx.clearRect(0,0,W,H);
+      ps.forEach(p=>{
+        p.vy+=0.12;p.vy=Math.min(p.vy,3.2);p.vx*=0.985;
+        p.x+=p.vx+Math.sin(t/14+p.ph)*0.9;p.y+=p.vy;p.rot+=p.vr;
+        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.fillStyle=p.c;ctx.globalAlpha=Math.max(0,Math.min(1,1-(t-90)/60));
+        if(p.petal){ctx.beginPath();ctx.ellipse(0,0,p.s*.5,p.s*.9,0,0,6.28);ctx.fill();}
+        else ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);
+        ctx.restore();
+      });
+      if(t<150)requestAnimationFrame(f);else cv.remove();
+    })();
+  }catch(e){}
+}
+
+/* ===== 頻出語データ（約350項目） ===== */
+const SYN=[
+["手伝う、助ける",["assist","help","aid"]],
+["速い",["rapid","quick","swift"]],
+["巨大な",["huge","enormous","gigantic"]],
+["十分な",["enough","sufficient","adequate"]],
+["〜と思う、仮定する",["assume","suppose","presume"]],
+["返事をする",["reply","answer","respond"]],
+["勇敢な",["brave","courageous","bold"]],
+["間違い",["mistake","error","fault"]],
+["正確な",["accurate","exact","precise"]],
+["明らかな",["obvious","evident","apparent"]],
+["重要な",["important","significant","crucial"]],
+["不可欠な",["essential","vital","indispensable"]],
+["難しい",["difficult","hard","tough"]],
+["まれな",["rare","scarce","uncommon"]],
+["気づく",["notice","realize","recognize"]],
+["選ぶ",["choose","select","pick"]],
+["集める",["gather","collect","assemble"]],
+["作る",["make","create","produce"]],
+["壊す",["destroy","ruin","demolish"]],
+["守る",["protect","defend","guard"]],
+["禁じる",["forbid","prohibit","ban"]],
+["許可する",["allow","permit","authorize"]],
+["断る",["refuse","decline","reject"]],
+["調べる",["examine","investigate","inspect"]],
+["説明する",["explain","describe","illustrate"]],
+["主張する",["claim","insist","assert"]],
+["認める",["admit","acknowledge","confess"]],
+["防ぐ",["prevent","avert"]],
+["改善する",["improve","enhance","upgrade"]],
+["増やす",["increase","raise","boost"]],
+["減らす",["reduce","decrease","diminish"]],
+["続ける",["continue","proceed","persist"]],
+["止める",["stop","cease","halt"]],
+["得る",["get","obtain","acquire"]],
+["与える",["give","offer","provide"]],
+["求める",["request","demand","require"]],
+["尊敬する",["respect","admire","esteem"]],
+["非難する",["criticize","blame","condemn"]],
+["仕事",["job","occupation","profession"]],
+["状況",["situation","circumstance","condition"]],
+["習慣",["habit","custom","routine"]],
+["目的",["purpose","aim","goal"]],
+["利益",["profit","benefit","advantage"]],
+["結果",["result","outcome","consequence"]],
+["原因",["cause","reason","origin"]],
+["困りごと",["problem","trouble","difficulty"]],
+["危険",["danger","risk","hazard"]],
+["費用",["cost","expense","fee"]],
+["賃金",["salary","wage","pay"]],
+["思いやりのある",["considerate","thoughtful","kind"]],
+["完全な",["complete","whole","entire"]]
+];
+const ANT=[
+["expand","広がる","shrink","縮む"],["victory","勝利","defeat","敗北"],["include","含む","exclude","除く"],["accept","受け入れる","refuse","断る"],["borrow","借りる","lend","貸す"],["generous","気前のよい","stingy","けちな"],["arrive","到着する","depart","出発する"],["public","公の","private","私的な"],["attack","攻撃する","defend","守る"],["increase","増える","decrease","減る"],["gain","得る","lose","失う"],["rise","上がる","fall","下がる"],["success","成功","failure","失敗"],["advantage","有利な点","disadvantage","不利な点"],["temporary","一時的な","permanent","永久の"],["ancient","古代の","modern","現代の"],["abstract","抽象的な","concrete","具体的な"],["absolute","絶対的な","relative","相対的な"],["active","積極的な","passive","受け身の"],["ancestor","祖先","descendant","子孫"],["cause","原因","effect","結果"],["optimistic","楽観的な","pessimistic","悲観的な"],["positive","肯定的な","negative","否定的な"],["voluntary","自発的な","compulsory","強制的な"],["fertile","肥えた","barren","不毛の"],["rural","いなかの","urban","都会の"],["simple","単純な","complex","複雑な"],["major","主要な","minor","重要でない"],["innocent","無実の","guilty","有罪の"],["import","輸入する","export","輸出する"],["wide","広い","narrow","狭い"],["ascend","のぼる","descend","おりる"],["construct","建設する","demolish","取りこわす"],["supply","供給","demand","需要"],["senior","年上の","junior","年下の"],["superior","すぐれた","inferior","おとった"],["maximum","最大","minimum","最小"],["employ","雇う","dismiss","解雇する"],["praise","ほめる","blame","非難する"],["rough","あらい","smooth","なめらかな"],["sharp","鋭い","dull","鈍い"],["rigid","かたい、厳格な","flexible","柔軟な"],["permit","許可する","forbid","禁じる"],["ignore","無視する","notice","気づく"],["conceal","隠す","reveal","明らかにする"],["scarce","乏しい","abundant","豊富な"],["wealth","富","poverty","貧困"],["diligent","勤勉な","lazy","なまけ者の"],["arrogant","傲慢な","modest","謙虚な"],["objective","客観的な","subjective","主観的な"],["innate","生まれつきの","acquired","後天的な"],["artificial","人工の","natural","自然の"],["minority","少数","majority","多数"],["entrance","入口","exit","出口"],["absence","不在","presence","出席"],["shallow","浅い","deep","深い"]
+];
+const ENG=[
+["anxiety","不安","a feeling of being worried about something that might happen"],
+["examine","調べる","to look at something carefully in order to learn about it"],
+["salary","給料","the money that a person earns regularly from a job"],
+["improve","改善する","to make something better by changing it"],
+["neighbor","隣人","a person who lives next to you"],
+["claim","主張する","to say that something is true without showing proof"],
+["annual","年に一度の","happening once a year"],
+["flood","洪水","a large amount of water covering land that is usually dry"],
+["prevent","防ぐ","to stop something from happening"],
+["audience","観客","a group of people who watch or listen to a performance"],
+["bargain","お買い得品","something that is sold for less than its usual price"],
+["blame","非難する","to say that someone is responsible for something bad"],
+["budget","予算","a plan for how much money will be spent"],
+["candidate","候補者","a person who is trying to be chosen for a job or position"],
+["celebrate","祝う","to do something enjoyable on a special day"],
+["citizen","市民","a person who legally belongs to a country"],
+["compete","競争する","to try to win something by being better than others"],
+["complain","不満を言う","to say that you are not satisfied with something"],
+["conclude","結論を出す","to decide that something is true after thinking about the facts"],
+["deliver","届ける","to take something to a person or place"],
+["destination","目的地","the place where someone is going"],
+["discover","発見する","to find something for the first time"],
+["distance","距離","the amount of space between two places"],
+["effort","努力","the use of energy to do something difficult"],
+["election","選挙","an event in which people vote to choose a leader"],
+["emergency","緊急事態","a sudden and serious situation that needs quick action"],
+["environment","環境","the natural world of land, water, and air around us"],
+["exhibit","展示する","to show something in a public place"],
+["experience","経験","knowledge or skill gained by doing something"],
+["fashion","流行","a style of clothes that is popular at a particular time"],
+["generation","世代","all the people born at about the same time"],
+["guarantee","保証","a promise that something will be done or will happen"],
+["harvest","収穫","the time when crops are gathered from the fields"],
+["honest","正直な","always telling the truth"],
+["imagine","想像する","to form a picture of something in your mind"],
+["invent","発明する","to make or design something that did not exist before"],
+["journey","旅","the act of traveling from one place to another, usually a long one"],
+["local","地元の","belonging to a particular area or town"],
+["manage","経営する","to be in charge of a business or a group of people"],
+["memorize","暗記する","to learn something so well that you can remember it exactly"],
+["nervous","緊張した","feeling worried or afraid about something"],
+["opinion","意見","what you think about something"],
+["patient","患者","a person who is receiving medical treatment"],
+["pollution","汚染","dirty or harmful substances in air, water, or soil"],
+["population","人口","the total number of people who live in a place"],
+["refund","払いもどし","money that is paid back to you"],
+["repair","修理する","to fix something that is broken"],
+["reserve","予約する","to arrange for a seat or room to be kept for you"],
+["rival","ライバル","a person who competes with another"],
+["schedule","予定表","a list of times when things will happen"],
+["shortage","不足","a situation in which there is not enough of something"],
+["souvenir","みやげ","something you buy to remember a place you visited"],
+["suggest","提案する","to offer an idea for someone to think about"],
+["survey","調査","a set of questions asked to many people to find out their opinions"],
+["temperature","温度","how hot or cold something is"],
+["tradition","伝統","a custom that has continued for a long time"],
+["vacant","空いている","not being used or lived in"],
+["volunteer","ボランティア","a person who does work without being paid"],
+["warn","警告する","to tell someone about a possible danger"]
+];
+const PHR=[
+["give up -ing","〜するのをあきらめる","She gave up smoking.","彼女は禁煙をやめた（あきらめた）。"],
+["call off 〜","〜を中止する","They called off the picnic.","彼らはピクニックを中止した。"],
+["put off 〜","〜を延期する","Don't put off your homework.","宿題を先のばしにしてはいけません。"],
+["take off","離陸する、脱ぐ","The plane took off on time.","飛行機は定刻に離陸した。"],
+["turn down 〜","〜を断る、音量を下げる","He turned down the offer.","彼はその申し出を断った。"],
+["turn out 〜","〜だと分かる","The rumor turned out to be false.","そのうわさはまちがいだと分かった。"],
+["look forward to -ing","〜するのを楽しみにする","I look forward to seeing you.","お会いできるのを楽しみにしています。"],
+["be used to -ing","〜することに慣れている","I am used to getting up early.","私は早起きに慣れている。"],
+["be absent from 〜","〜を欠席している","He was absent from school.","彼は学校を休んだ。"],
+["be worth -ing","〜する価値がある","The museum is worth visiting.","その博物館は訪れる価値がある。"],
+["be surprised at 〜","〜に驚く","I was surprised at the news.","私はその知らせに驚いた。"],
+["be interested in 〜","〜に興味がある","She is interested in history.","彼女は歴史に興味がある。"],
+["be proud of 〜","〜を誇りに思う","He is proud of his son.","彼は息子を誇りに思っている。"],
+["be afraid of 〜","〜をこわがる","Many people are afraid of snakes.","多くの人はヘビをこわがる。"],
+["be good at 〜","〜が得意だ","She is good at math.","彼女は数学が得意だ。"],
+["depend on 〜","〜しだいだ、頼る","It depends on the weather.","それは天気しだいだ。"],
+["rely on 〜","〜に頼る","You can rely on him.","彼は頼りになる。"],
+["consist of 〜","〜から成る","The team consists of ten players.","そのチームは10人の選手から成る。"],
+["result in 〜","〜という結果になる","Hard work results in success.","努力は成功という結果につながる。"],
+["result from 〜","〜が原因で起こる","The fire resulted from carelessness.","その火事は不注意が原因だった。"],
+["apply for 〜","〜に応募する","He applied for the job.","彼はその仕事に応募した。"],
+["apologize for 〜","〜をわびる","I apologize for being late.","遅れたことをおわびします。"],
+["blame A for B","BのことでAを責める","Don't blame him for the mistake.","そのミスで彼を責めないで。"],
+["prevent A from -ing","Aが〜するのを防ぐ","The rain prevented us from going out.","雨のせいで私たちは出かけられなかった。"],
+["provide A with B","AにBを与える","The school provides students with books.","学校は生徒に本を支給している。"],
+["thank A for B","BのことでAに感謝する","I thank you for your help.","助けてくれてありがとう。"],
+["take care of 〜","〜の世話をする","She takes care of her grandmother.","彼女は祖母の世話をしている。"],
+["look after 〜","〜の世話をする","He looks after the dog.","彼は犬の世話をしている。"],
+["look for 〜","〜をさがす","I am looking for my keys.","私はかぎをさがしている。"],
+["look up to 〜","〜を尊敬する","Children look up to their teacher.","子どもたちは先生を尊敬している。"],
+["carry out 〜","〜を実行する","They carried out the plan.","彼らは計画を実行した。"],
+["point out 〜","〜を指摘する","She pointed out my mistake.","彼女は私のまちがいを指摘した。"],
+["find out 〜","〜を見つけ出す、知る","I found out the truth.","私は真実を知った。"],
+["figure out 〜","〜を理解する、解決する","I can't figure out this problem.","この問題が解けない。"],
+["get over 〜","〜を乗りこえる、治る","He got over his cold.","彼は風邪が治った。"],
+["run out of 〜","〜を使い果たす","We ran out of water.","私たちは水を使い果たした。"],
+["come up with 〜","〜を思いつく","She came up with a good idea.","彼女はよい考えを思いついた。"],
+["make up for 〜","〜の埋め合わせをする","I will make up for the lost time.","失った時間を取りもどします。"],
+["put up with 〜","〜をがまんする","I can't put up with the noise.","この騒音にはがまんできない。"],
+["deal with 〜","〜を扱う、対処する","We must deal with the problem.","その問題に対処しなければならない。"],
+["pay attention to 〜","〜に注意を払う","Pay attention to the teacher.","先生の話に注意しなさい。"],
+["keep up with 〜","〜に遅れずについていく","It is hard to keep up with him.","彼についていくのは大変だ。"],
+["get along with 〜","〜と仲よくやっていく","I get along with my classmates.","私はクラスメートと仲がよい。"],
+["as well as 〜","〜だけでなく","She speaks French as well as English.","彼女は英語だけでなくフランス語も話す。"],
+["in spite of 〜","〜にもかかわらず","He went out in spite of the rain.","彼は雨にもかかわらず出かけた。"],
+["because of 〜","〜のせいで","The game was canceled because of rain.","雨のため試合は中止になった。"],
+["according to 〜","〜によれば","According to the news, it will snow.","ニュースによれば雪が降る。"],
+["instead of 〜","〜の代わりに","I drank tea instead of coffee.","私はコーヒーの代わりに紅茶を飲んだ。"],
+["as soon as 〜","〜するとすぐに","Call me as soon as you arrive.","着いたらすぐに電話してください。"]
+];
+
+
+/* ===== 英英辞典：説明文の和訳 ===== */
+const DEFJA={
+anxiety:"何かが起こるかもしれないという、心配な気持ち",
+examine:"何かについて知るために、それを注意深く見ること",
+salary:"人が仕事から定期的に得るお金",
+improve:"何かを変えて、よりよくすること",
+neighbor:"あなたの隣に住んでいる人",
+claim:"証拠を示さずに、あることが本当だと言うこと",
+annual:"1年に1回起こること",
+flood:"ふだんは乾いている土地をおおう、大量の水",
+prevent:"あることが起こるのを止めること",
+audience:"公演などを見たり聞いたりする人々の集まり",
+bargain:"ふだんの値段より安く売られているもの",
+blame:"悪いことについて、ある人に責任があると言うこと",
+budget:"どれだけお金を使うかについての計画",
+candidate:"ある仕事や地位に選ばれようとしている人",
+celebrate:"特別な日に、何か楽しいことをすること",
+citizen:"法的にある国に属している人",
+compete:"ほかの人よりすぐれることで、何かに勝とうとすること",
+complain:"あることに満足していないと言うこと",
+conclude:"事実について考えたあとで、あることが本当だと判断すること",
+deliver:"何かを、人や場所へ運んでいくこと",
+destination:"人が向かっている場所",
+discover:"何かを初めて見つけること",
+distance:"2つの場所の間の空間の大きさ（へだたり）",
+effort:"難しいことをするために力を使うこと",
+election:"人々が投票して指導者を選ぶ行事",
+emergency:"すばやい行動を必要とする、突然で深刻な状況",
+environment:"私たちのまわりにある、陸・水・空気からなる自然の世界",
+exhibit:"何かを公共の場で見せること",
+experience:"何かをすることで得られる知識や技能",
+fashion:"ある時期に人気のある服のスタイル",
+generation:"ほぼ同じころに生まれたすべての人々",
+guarantee:"あることが行われる、または起こるという約束",
+harvest:"畑から作物を集める時期",
+honest:"いつも本当のことを言っている",
+imagine:"心の中で何かの姿を思い描くこと",
+invent:"これまで存在しなかったものを作ったり設計したりすること",
+journey:"ある場所から別の場所へ、たいてい長い距離を旅すること",
+local:"ある地域や町に属している",
+manage:"事業や人々の集団を管理する立場にあること",
+memorize:"何かを、正確に思い出せるほどよく覚えること",
+nervous:"あることについて、心配したりこわがったりしている",
+opinion:"あることについて、あなたが思うこと",
+patient:"医療の治療を受けている人",
+pollution:"空気・水・土の中にある、汚れた、または有害な物質",
+population:"ある場所に住んでいる人の総数",
+refund:"あなたに払いもどされるお金",
+repair:"こわれたものを直すこと",
+reserve:"席や部屋などを、あなたのためにとっておいてもらう手配をすること",
+rival:"別の人と競い合う人",
+schedule:"物事がいつ起こるかを示した時間の一覧",
+shortage:"あるものが十分にない状況",
+souvenir:"訪れた場所を思い出すために買うもの",
+suggest:"人が考えられるように、ある考えを出すこと",
+survey:"人々の意見を知るために、多くの人にたずねる一連の質問",
+temperature:"ものがどれくらい熱いか、冷たいか",
+tradition:"長い間続いている習慣",
+vacant:"使われていない、または住まれていない",
+volunteer:"お金をもらわずに仕事をする人",
+warn:"起こりうる危険について、人に知らせること"
+};
+const DEFBYTEXT={};
+ENG.forEach(e=>{DEFBYTEXT[e[2]]=DEFJA[e[0]]||"";});
+function defBlock(text){
+  const j=DEFBYTEXT[text]; if(!j) return "";
+  return `<div style="margin-top:6px"><button class="sub trbtn" data-label="問題文の和訳を見る">問題文の和訳を見る</button></div><div class="trbox" hidden><b>和訳：</b>${esc(j)}</div>`;
+}
+
+/* ===== 単語一覧・ドリル ===== */
+const KKEY="gamba_spi_eng_known";
+function loadKnown(){try{return JSON.parse(localStorage.getItem(KKEY)||"{}")}catch(e){return {}}}
+let known=loadKnown();
+function setKnown(id,on){if(on)known[id]=1;else delete known[id];try{localStorage.setItem(KKEY,JSON.stringify(known))}catch(e){}}
+const lc=w=>w.toLowerCase();
+/* 意味の辞書と、同意語グループの索引 */
+const MEAN={}, GROUPS={}, PARTNERS={};
+SYN.forEach((g,gi)=>g[1].forEach(w=>{MEAN[lc(w)]=MEAN[lc(w)]||g[0];(GROUPS[lc(w)]=GROUPS[lc(w)]||[]).push(gi);}));
+ENG.forEach(e=>{MEAN[lc(e[0])]=e[1];});
+ANT.forEach(p=>{MEAN[lc(p[0])]=p[1];MEAN[lc(p[2])]=p[3];(PARTNERS[lc(p[0])]=PARTNERS[lc(p[0])]||[]).push(lc(p[2]));(PARTNERS[lc(p[2])]=PARTNERS[lc(p[2])]||[]).push(lc(p[0]));});
+const ALLW=[...new Set([...SYN.flatMap(g=>g[1]),...ANT.flatMap(p=>[p[0],p[2]]),...ENG.map(e=>e[0])].map(lc))];
+function synOf(w){const s=new Set();(GROUPS[lc(w)]||[]).forEach(gi=>SYN[gi][1].forEach(x=>s.add(lc(x))));return s;}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pick(a,n){return shuffle(a).slice(0,n);}
+
+/* 一覧表 */
+let vCat="syn", vOnlyNew=false;
+const CATS={syn:"同意語",ant:"反意語",eng:"英英辞典",phr:"熟語"};
+function rowsOf(cat){
+  if(cat==="syn"){const seen=new Set(),r=[];SYN.forEach(g=>g[1].forEach(w=>{if(seen.has(lc(w)))return;seen.add(lc(w));r.push({id:"syn:"+lc(w),cells:[spk(w),`<b>${esc(w)}</b>`,esc(g[0]),esc(g[1].filter(x=>x!==w).join(", "))]});}));return {head:["音声","英語","意味","同意語"],rows:r};}
+  if(cat==="ant")return {head:["音声","英語","反対の語"],rows:ANT.map(p=>({id:"ant:"+lc(p[0])+"/"+lc(p[2]),cells:[spk(p[0])+spk(p[2]),`<b>${esc(p[0])}</b>（${esc(p[1])}）<br>↔ <b>${esc(p[2])}</b>（${esc(p[3])}）`,""]}))};
+  if(cat==="eng")return {head:["音声","英語","意味","英語の説明"],rows:ENG.map(e=>({id:"eng:"+lc(e[0]),cells:[spk(e[0]),`<b>${esc(e[0])}</b>`,esc(e[1]),esc(e[2])+spk(e[2])+"<br><span class=\"mini\">"+esc(DEFJA[e[0]]||"")+"</span>"]}))};
+  return {head:["音声","熟語","意味","例文"],rows:PHR.map(e=>({id:"phr:"+lc(e[0]),cells:[spk(e[0].replace(/[〜]/g,"something").replace("A","A").replace(/-ing/,"ing")),`<b>${esc(e[0])}</b>`,esc(e[1]),esc(e[2])+spk(e[2])+"<br>"+esc(e[3])]}))};
+}
+function buildVocab(){
+  return `<section class="pat" id="patV"><div class="card"><h2>単語一覧表（頻出 約370項目）</h2>
+  <p>🔊を押すと英語の発音が聞けます。覚えた項目にチェックを入れると、「まだの項目だけ」に絞れます。</p>
+  <div class="vbar" id="vCats"></div>
+  <label class="mini"><input type="checkbox" id="vNew"> まだ覚えていない項目だけ表示する</label>
+  <div class="score" id="vCount"></div><div class="voice" id="voiceInfo"></div></div><div id="vBody"></div></section>`;
+}
+function renderVocab(){
+  document.getElementById("vCats").innerHTML=Object.keys(CATS).map(k=>`<button class="${k===vCat?"main":"sub"}" data-c="${k}">${CATS[k]}</button>`).join("");
+  document.querySelectorAll("#vCats button").forEach(b=>b.onclick=()=>{vCat=b.dataset.c;renderVocab();});
+  const nw=document.getElementById("vNew");nw.checked=vOnlyNew;nw.onchange=()=>{vOnlyNew=nw.checked;renderVocab();};
+  const d=rowsOf(vCat);
+  const total=d.rows.length,got=d.rows.filter(r=>known[r.id]).length;
+  document.getElementById("vCount").textContent=`${CATS[vCat]}：覚えた ${got} ／ ${total}`;
+  const rows=d.rows.filter(r=>!(vOnlyNew&&known[r.id]));
+  document.getElementById("vBody").innerHTML=`<div class="card"><table class="v"><tr><th style="width:48px">覚えた</th>`+d.head.map(h=>`<th>${h}</th>`).join("")+`</tr>`+
+    rows.map(r=>`<tr><td><input type="checkbox" data-id="${esc(r.id)}" ${known[r.id]?"checked":""}></td>`+r.cells.map(c=>`<td>${c}</td>`).join("")+`</tr>`).join("")+`</table></div>`;
+  document.querySelectorAll("#vBody input[type=checkbox]").forEach(c=>c.onchange=()=>{setKnown(c.dataset.id,c.checked);const g=d.rows.filter(r=>known[r.id]).length;document.getElementById("vCount").textContent=`${CATS[vCat]}：覚えた ${g} ／ ${total}`;});
+  const v=femaleVoice||pickVoice();
+  document.getElementById("voiceInfo").textContent=v?`使用する声：${v.name}`:"お使いの端末で英語の音声が見つかりません。";
+}
+
+/* ドリル（毎回ちがう問題が出ます） */
+let dCat="syn", dOnlyNew=false, drill=null;
+function mkOpts(correct,distr){const o=shuffle([correct,...distr]);return {opts:o,ans:o.indexOf(correct)};}
+function meansHTML(opts){return opts.map((w,i)=>`${L[i]} ${esc(w)}（${esc(MEAN[lc(w)]||"")}）`).join("／");}
+function candidates(cat){
+  if(cat==="syn"){let c=SYN.filter(g=>g[1].length>=2).flatMap(g=>g[1]);if(dOnlyNew)c=c.filter(w=>!known["syn:"+lc(w)]);return c;}
+  if(cat==="ant"){let c=ANT.map((p,i)=>i);if(dOnlyNew)c=c.filter(i=>!known["ant:"+lc(ANT[i][0])+"/"+lc(ANT[i][2])]);return c;}
+  let c=ENG.map((e,i)=>i);if(dOnlyNew)c=c.filter(i=>!known["eng:"+lc(ENG[i][0])]);return c;
+}
+function genQ(cat,seed){
+  if(cat==="syn"){
+    const w=seed, ws=synOf(w);
+    const others=[...ws].filter(x=>x!==lc(w));
+    const correct=pick(others,1)[0];
+    const forb=new Set([...ws,lc(w)]);
+    const trap=(PARTNERS[lc(w)]||[]).filter(x=>!forb.has(x));
+    let ds=trap.slice(0,1);
+    const pool=ALLW.filter(x=>!forb.has(x)&&!ds.includes(x)&&!synOf(correct).has(x));
+    ds=ds.concat(pick(pool,4-ds.length));
+    const m=mkOpts(correct,ds);
+    return {words:[w,correct],stem:w,sub:"最初の単語と最も近い意味の語を選びなさい。",opts:m.opts,ans:m.ans,ex:`${esc(w)}（${esc(MEAN[lc(w)]||"")}）の同意語は ${esc(correct)} です。<br>${meansHTML(m.opts)}`};
+  }
+  if(cat==="ant"){
+    const p=ANT[seed], flip=Math.random()<0.5;
+    const a=flip?p[2]:p[0], b=flip?p[0]:p[2];
+    const forb=new Set([lc(a),lc(b),...(PARTNERS[lc(a)]||[]),...synOf(b)]);
+    let ds=pick([...synOf(a)].filter(x=>x!==lc(a)&&!forb.has(x)),2);
+    const pool=ALLW.filter(x=>!forb.has(x)&&!ds.includes(x));
+    ds=ds.concat(pick(pool,4-ds.length));
+    const m=mkOpts(b,ds);
+    return {words:[a,b],stem:a,sub:"最初の単語と反対の意味の語を選びなさい。",opts:m.opts,ans:m.ans,ex:`${esc(a)}（${esc(MEAN[lc(a)]||"")}）の反対は ${esc(b)}（${esc(MEAN[lc(b)]||"")}）です。<br>${meansHTML(m.opts)}`};
+  }
+  const e=ENG[seed];
+  const ds=pick(ENG.filter((x,i)=>i!==seed).map(x=>x[0]),4);
+  const m=mkOpts(e[0],ds);
+  return {words:[e[0]],stem:e[2],sub:"この説明に最も近い意味の語を選びなさい。",opts:m.opts,ans:m.ans,ex:`答えは ${esc(e[0])}（${esc(e[1])}）です。<br>${meansHTML(m.opts)}`};
+}
+function buildDrill(){
+  return `<section class="pat" id="patD"><div class="card"><h2>単語ドリル（10問・毎回ちがう問題）</h2>
+  <p>一覧表の単語から、問題を自動で作ります。何度でもできます。</p>
+  <div class="vbar" id="dCats"></div>
+  <label class="mini"><input type="checkbox" id="dNew"> 一覧表で「覚えた」にした項目は出さない</label>
+  <div style="margin-top:8px"><button class="main" id="dStart">ドリルを始める</button></div></div><div id="dBody"></div></section>`;
+}
+function renderDrillHead(){
+  const dc=document.getElementById("dCats");
+  dc.innerHTML=[["syn","同意語"],["ant","反意語"],["eng","英英辞典"]].map(c=>`<button class="${c[0]===dCat?"main":"sub"}" data-c="${c[0]}">${c[1]}</button>`).join("");
+  dc.querySelectorAll("button").forEach(b=>b.onclick=()=>{dCat=b.dataset.c;renderDrillHead();});
+  const nw=document.getElementById("dNew");nw.checked=dOnlyNew;nw.onchange=()=>{dOnlyNew=nw.checked;};
+  document.getElementById("dStart").onclick=startDrill;
+}
+function startDrill(){
+  let c=candidates(dCat);
+  if(c.length<1){document.getElementById("dBody").innerHTML=`<div class="card">出せる項目がありません。「覚えた」のチェックを外すか、条件を変えてください。</div>`;return;}
+  const seeds=pick(c,Math.min(10,c.length));
+  drill={cat:dCat,qs:seeds.map(s=>genQ(dCat,s)),done:0,ok:0,wrong:[],ww:[]};
+  const body=document.getElementById("dBody");
+  body.innerHTML=`<div class="card"><h2>${CATS[dCat]}ドリル</h2><div class="mini">${drill.qs[0].sub}</div>`+drill.qs.map((q,i)=>{
+    return `<div class="q" data-i="${i}"><div class="stem"><span class="qn">${i+1}</span>${esc(q.stem)}${spk(q.stem)}</div>${drill.cat==="eng"?defBlock(q.stem):""}<div class="opts ${q.opts.some(t=>t.length>22)?"long":""}">`+q.opts.map((t,k)=>`<button class="opt" data-k="${k}">${L[k]}　${esc(t)}${spk(t)}</button>`).join("")+`</div><div class="ex"></div></div>`;
+  }).join("")+`<div class="score" id="dScore"></div></div>`;
+  body.querySelectorAll(".q").forEach(div=>{
+    const q=drill.qs[+div.dataset.i];
+    div.querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>{
+      if(div.dataset.done)return;div.dataset.done="1";
+      const k=+btn.dataset.k;
+      div.querySelectorAll(".opt").forEach(b=>{b.classList.add("locked");const bi=+b.dataset.k;if(bi===q.ans)b.classList.add("ok");else if(bi===k)b.classList.add("ng");});
+      const ex=div.querySelector(".ex");
+      ex.innerHTML=`<span class="r ${k===q.ans?"ok":"ng"}">${k===q.ans?"正解です！":"ざんねん。正解は "+L[q.ans]+" です。"}</span><br>${q.ex}`;
+      ex.classList.add("show");if(k===q.ans)confetti(btn);
+      drill.done++;if(k===q.ans)drill.ok++;else{drill.wrong.push(q.stem);(q.words||[]).forEach(w=>{addWrong(w);drill.ww.push(w);});}
+      const sc=document.getElementById("dScore");
+      sc.textContent=drill.done<drill.qs.length?`${drill.done} / ${drill.qs.length} 問 解答済み`:`結果：${drill.ok} / ${drill.qs.length} 問正解`+(drill.ok===drill.qs.length?"　全問正解です！":"　まちがえた問題の解説をもう一度読んで、もう一度挑戦しましょう。");
+      if(drill.done===drill.qs.length&&drill.ww.length)setTimeout(()=>openWrongPop([...new Set(drill.ww)],"今回まちがえた単語"),700);
+    });
+  });
+  body.scrollIntoView({behavior:"smooth"});
+}
+
+
+/* ===== 長文の重要語（クリックで意味・発音・覚えるボタン） ===== */
+const TRANS={
+ ex:"多くの市立図書館は、人々にサービスを提供する方法を変えつつあります。以前の図書館は、本を読んだり借りたりするためだけの静かな場所でした。しかし最近では、カフェや自習室、イベントスペースを設ける図書館が増えています。熊本のある司書は、若い来館者が今では本を借りるためだけでなく、友人に会ったり一緒に勉強したりするためにも来ると話しました。年配の人の中には、図書館が騒がしくなりすぎることを心配する人もいるため、多くの図書館は、そうした人たちのために別の静かなエリアを設けています。",
+ p1:"シェア自転車のサービスは、多くの大都市で人気になっています。利用者は、ある駅（ステーション）で自転車を借りて別の駅で返すことができるので、短い移動が楽になります。市の職員は、このサービスが交通渋滞を減らし、人々が混雑した電車を避ける助けにもなると言っています。しかし、住民の中には、自転車が店の前など、まちがった場所に置かれることが多いと不満を言う人もいます。この問題を解決するため、会社は現在、利用者に、自転車を返すときに写真を撮るよう求めています。",
+ p2:"多くの10代の若者は、十分な睡眠をとれていません。高校生2,000人を対象にした最近の調査では、平日に7時間未満しか眠らない生徒が半数以上いることが分かりました。主な理由は宿題ではなく、夜遅くのスマートフォンの使用でした。医師は、睡眠不足のせいで授業中に集中するのが難しくなると警告しています。そこで、朝の授業の開始を30分遅らせる学校も出てきており、教師たちは、生徒がより活発になったようだと報告しています。",
+ p3:"ミツバチは農業にとって重要です。ミツバチは食べ物を集めるために花を訪れるとき、ある花から別の花へ花粉を運び、これが植物が実をつける助けになります。しかし近年、いくつかの国でミツバチの数が減ってきています。科学者たちは、農場で使われる化学物質や、野の花が失われていることが原因かもしれないと考えています。農家の中には現在、ミツバチがえさを食べる場所を確保するために、畑のそばに野の花の細長い帯状の土地を残す人もいます。",
+ p4:"多くの国で、店がレジ袋を有料にし始めました。支持者たちは、これによって人々が自分の袋を持ってくるようになり、ごみが減ると言っています。ある都市の調査では、レジ袋の使用が最初の1年で70パーセント以上減ったことが分かりました。しかし、店主の中には、客が買い物を減らすのではないかと心配している人もいます。市は、今後2年間、売り上げを注意深く見守ると言っています。",
+ p5:"大学生の中には、授業の一部をオンラインで受ける人が増えています。オンライン授業は、いつでもどこからでも講義を見られるので便利です。しかし、家で一人で勉強しているとやる気を保つのが難しい、と言う学生もいます。そうした学生を助けるため、ある大学は、学生が授業の内容について互いに話し合える小さなオンライングループを始めました。調査によると、これらのグループの学生は、一人で勉強する学生よりも多くの宿題を終えていました。",
+ p6:"日本の南部にある小さな漁村は、かつて消滅の危機にありました。若い人たちは都市へ出て行き、村は30年で人口の半分を失いました。そこで、村人のグループが、毎年秋に海の幸のお祭りを開き始めました。この祭りは年間2万人以上の来場者を引きつけており、何組かの若い家族が、レストランを開くために村へ戻ってきています。",
+p7:"日本の忙しい都市で、近所の人々のグループが、空き地を共同菜園に変えました。近くに住む人なら誰でも、少額の年会費を払えば、そこで野菜を育てることができます。この菜園は、いろいろな年代の人がおしゃべりをしたり、こつを教え合ったりする場所になりました。元教師の会員の一人は、この1年で、その前の10年間よりも多くの友達ができたと話しています。来年の春、このグループは、地元の小学生を招いて、農業について学んでもらう予定です。",
+ p8:"日本のコンビニエンスストアは、食べ物や飲み物を売るだけではありません。今では多くの店が、公共料金の支払いやチケットの販売などのサービスを提供しています。ほかの店が閉まってしまった小さな町では、コンビニが、高齢の住民が日用品を買える唯一の場所かもしれません。外出できない人にお弁当を届け始めた店さえあります。店長たちは、こうしたサービスが、人口が減っている地域で店が生き残る助けになると言っています。",
+ p9:"安い服は今では簡単に買えますが、数回着ただけで捨ててしまう人も多くいます。これほど多くの服を作って捨てることは、環境によくありません。これを変えるために、インターネットのお店で中古の服を買い始めた若い人たちがいます。最近の調査では、20代の約3人に1人が、過去1年のうちに中古の服を買ったことが分かりました。専門家は、その数はさらに増えそうだと言っています。",
+ c3:"パンデミック以来、日本ではより多くの会社が、従業員が週のうち何日か在宅で働くことを認めています。多くの働く人が、毎日会社に通勤する必要がなくなったので時間が節約できると言っています。しかし、管理職の中には、同じ部屋にいないチームのメンバーと意思を伝え合うのが難しくなると心配する人もいます。この問題を乗りこえるために、毎朝短いオンライン会議を開く会社も少しあります。",
+ c4:"小学生を対象にした調査によると、毎日本を読む子どもは、学校の成績がよい傾向があります。研究者たちは、読書は子どもたちが語彙を増やし、難しい考えをより簡単に理解する助けになると言っています。しかし、この調査では、1か月の間に、学校以外でまったく本を読まなかった子どもが、ほぼ40パーセントいることも分かりました。読書を促すために、1時間目の前に10分間の読書の時間を始めた学校もあります。",
+  c1:"昨年、日本のある小さな町が、70歳以上の人を対象に無料のバスの運行を始めました。運行が始まる前、多くの高齢の住民は、いちばん近い店が家から2キロ離れていたため、外出しなくなっていました。今では、家族に車で送ってもらうよう頼まなくても、買い物に行ったり病院に行ったりできます。町はこのサービスに年間約1,000万円を使っていますが、職員は、よく外出する高齢者は健康でいられる傾向があるので、その費用には価値があると考えています。ほかの町も、似たサービスを計画しているところです。",
+ c2:"日本では、給食は単なる食事ではありません。多くの小学校では、生徒がクラスメートに食べ物を配り、そのあとかたづけをします。教師たちは、これが子どもたちに、協力することと、食事を用意してくれる人を尊重することを教えると言っています。外国から来た訪問者の中には、これを見て驚く人もいます。彼らの国では、たいてい食堂の職員がすべての仕事をするからです。"
+};
+const KWRE=/\{\{([^|}]+)\|([^|}]+)\|([^}]+)\}\}/g;
+const KWALL={};
+Object.values(PASSAGES).forEach(t=>{t.replace(KWRE,(m,sf,b,mn)=>{if(!KWALL[b])KWALL[b]=mn;return m;});});
+function passPlain(k){return PASSAGES[k].replace(KWRE,"$1");}
+function passBlock(k){
+  const html=PASSAGES[k].replace(KWRE,(m,sf,b,mn)=>`<span class="kw" role="button" tabindex="0" data-b="${esc(b)}" data-m="${esc(mn)}">${esc(sf)}</span>`);
+  return `<div class="passage">${spk(passPlain(k))}　<span class="mini">英文を聞く／色のついた単語をタップすると意味が出ます</span><br>${html}
+  <div style="margin-top:8px"><button class="sub trbtn" data-tr="${k}">和訳を見る</button></div><div class="trbox" hidden>${esc(TRANS[k])}</div></div>`;
+}
+const KSKEY="gamba_spi_eng_kw";
+function loadKS(){try{return JSON.parse(localStorage.getItem(KSKEY)||"{}")}catch(e){return {}}}
+let kws=loadKS();
+function saveKS(){try{localStorage.setItem(KSKEY,JSON.stringify(kws))}catch(e){}}
+function ksCount(){return Object.keys(kws).length;}
+let popEl=null;
+function closePop(){if(popEl){popEl.remove();popEl=null;}}
+function openPop(target){
+  closePop();
+  const b=target.dataset.b, mn=target.dataset.m;
+  const pop=document.createElement("div");pop.className="kwpop";
+  const draw=()=>{
+    const saved=!!kws[b];
+    pop.innerHTML=`<div class="kwx" data-x="1">×</div><div class="kwb">${esc(b)}${spk(b)}</div><div class="kwm">${esc(mn)}</div>
+    <div class="kwbtn"><button class="${saved?"sub":"main"}" data-act="save">${saved?"覚えた ✓（取り消す）":"覚える"}</button>`+
+    (ksCount()>0?` <button class="sub" data-act="quiz">覚えた語でクイズ（${ksCount()}語）</button>`:"")+`</div>`;
+  };
+  draw();
+  pop.addEventListener("click",e=>{
+    e.stopPropagation();
+    if(e.target.dataset.x){closePop();return;}
+    const act=e.target.dataset.act;
+    if(act==="save"){if(kws[b])delete kws[b];else kws[b]=mn;saveKS();draw();}
+    if(act==="quiz"){closePop();show("k");startKQuiz();}
+  });
+  document.body.appendChild(pop);popEl=pop;
+  const r=target.getBoundingClientRect(), pw=pop.offsetWidth, ph=pop.offsetHeight;
+  let left=Math.max(8,Math.min(window.innerWidth-pw-8,r.left+r.width/2-pw/2));
+  let top=r.bottom+8; if(top+ph>window.innerHeight-8) top=Math.max(8,r.top-ph-8);
+  pop.style.left=left+"px";pop.style.top=top+"px";
+}
+document.addEventListener("click",e=>{
+  const tb=e.target.closest&&e.target.closest(".trbtn");
+  if(tb){const box=tb.parentElement.nextElementSibling;const on=box.hidden;box.hidden=!on;tb.textContent=on?"和訳をかくす":(tb.dataset.label||"和訳を見る");return;}
+  const t=e.target.closest&&e.target.closest(".kw");
+  if(t){e.stopPropagation();openPop(t);return;}
+  if(popEl&&!e.target.closest(".kwpop"))closePop();
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closePop();
+  if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("kw")){e.preventDefault();openPop(e.target);}
+});
+
+/* 覚える単語の一覧とクイズ（意味の4択） */
+function buildKSec(){
+  return `<section class="pat" id="patK"><div class="card"><h2>覚える単語（長文読解で選んだ語）</h2>
+  <p>長文の中の色つきの単語をタップして「覚える」を押すと、ここに集まります。この語の意味を4つの選択肢から選ぶクイズに挑戦できます。</p>
+  <div id="kList"></div>
+  <div style="margin-top:10px"><button class="main" id="kStart">クイズを始める</button></div></div><div id="kBody"></div></section>`;
+}
+function renderK(){
+  const keys=Object.keys(kws);
+  document.getElementById("kList").innerHTML=keys.length?`<table class="v"><tr><th style="width:56px">音声</th><th>英語</th><th>意味</th><th style="width:60px">削除</th></tr>`+keys.map(k=>`<tr><td>${spk(k)}</td><td class="w">${esc(k)}</td><td>${esc(kws[k])}</td><td><button class="sub" data-del="${esc(k)}">×</button></td></tr>`).join("")+`</table>`:`<div class="mini">まだ単語がありません。長文読解のページで、色のついた単語をタップしてください。</div>`;
+  document.querySelectorAll("#kList button[data-del]").forEach(b=>b.onclick=()=>{delete kws[b.dataset.del];saveKS();renderK();});
+  document.getElementById("kStart").onclick=startKQuiz;
+}
+function startKQuiz(){
+  const keys=Object.keys(kws), body=document.getElementById("kBody");
+  if(!keys.length){body.innerHTML=`<div class="card">「覚える」を押した単語がありません。長文読解で単語をタップして、「覚える」を押してください。</div>`;return;}
+  const seeds=pick(keys,Math.min(10,keys.length));
+  const pool=[...new Set(Object.values(KWALL))];
+  const qs=seeds.map(w=>{
+    const correct=kws[w];
+    const ds=pick(pool.filter(m=>m!==correct),3);
+    const o=shuffle([correct,...ds]);
+    return {w,opts:o,ans:o.indexOf(correct)};
+  });
+  let done=0,ok=0;const kww=[];
+  body.innerHTML=`<div class="card"><h2>意味を選ぶクイズ</h2><div class="mini">英単語の意味を、4つの中から選びなさい。</div>`+qs.map((q,i)=>`<div class="q" data-i="${i}"><div class="stem"><span class="qn">${i+1}</span>${esc(q.w)}${spk(q.w)}</div><div class="opts long">`+q.opts.map((t,k)=>`<button class="opt" data-k="${k}">${L[k]}　${esc(t)}</button>`).join("")+`</div><div class="ex"></div></div>`).join("")+`<div class="score" id="kScore"></div><div style="margin-top:8px"><button class="main" id="kAgain">もう一度（別の順番で）</button></div></div>`;
+  body.querySelectorAll(".q").forEach(div=>{
+    const q=qs[+div.dataset.i];
+    div.querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>{
+      if(div.dataset.done)return;div.dataset.done="1";
+      const k=+btn.dataset.k;
+      div.querySelectorAll(".opt").forEach(b=>{b.classList.add("locked");const bi=+b.dataset.k;if(bi===q.ans)b.classList.add("ok");else if(bi===k)b.classList.add("ng");});
+      const ex=div.querySelector(".ex");
+      ex.innerHTML=`<span class="r ${k===q.ans?"ok":"ng"}">${k===q.ans?"正解です！":"ざんねん。正解は "+L[q.ans]+" です。"}</span><br>${esc(q.w)} ＝ ${esc(q.opts[q.ans])}`;
+      ex.classList.add("show");if(k===q.ans)confetti(btn);
+      done++;if(k===q.ans)ok++;else{addWrong(q.w,kws[q.w]);kww.push(q.w);}
+      if(done===qs.length&&kww.length)setTimeout(()=>openWrongPop([...new Set(kww)],"今回まちがえた単語"),700);
+      document.getElementById("kScore").textContent=done<qs.length?`${done} / ${qs.length} 問 解答済み`:`結果：${ok} / ${qs.length} 問正解`;
+    });
+  });
+  document.getElementById("kAgain").onclick=startKQuiz;
+  body.scrollIntoView({behavior:"smooth"});
+}
+
+/* ===== まちがえた単語の自動復習 ===== */
+const WKEY="gamba_spi_eng_wrong";
+function loadWrong(){try{return JSON.parse(localStorage.getItem(WKEY)||"{}")}catch(e){return {}}}
+let wrongs=loadWrong();
+function saveWrong(){try{localStorage.setItem(WKEY,JSON.stringify(wrongs))}catch(e){}}
+function wrongCount(){return Object.keys(wrongs).length;}
+function meaningOf(w){return MEAN[lc(w)]||KWALL[w]||kws[w]||wrongs[w]||"";}
+function addWrong(w,m){
+  if(!w)return;
+  const key=lc(w);
+  wrongs[key]=m||meaningOf(w)||wrongs[key]||"";
+  saveWrong();buildNav();
+}
+function wrongTable(keys,withDel){
+  return `<table class="v"><tr><th style="width:56px">音声</th><th>英語</th><th>意味</th>${withDel?'<th style="width:60px">削除</th>':""}</tr>`+
+   keys.map(k=>`<tr><td>${spk(k)}</td><td class="w">${esc(k)}</td><td>${esc(wrongs[k]||meaningOf(k))}</td>${withDel?`<td><button class="sub" data-wdel="${esc(k)}">削除</button></td>`:""}</tr>`).join("")+`</table>`;
+}
+let wrongPopEl=null;
+function closeWrongPop(){if(wrongPopEl){wrongPopEl.remove();wrongPopEl=null;}}
+function openWrongPop(keys,title){
+  closeWrongPop();closePop();
+  keys=keys.map(lc).filter(k=>wrongs[k]!==undefined);
+  if(!keys.length)return;
+  const ov=document.createElement("div");ov.className="wrongov";
+  ov.innerHTML=`<div class="wrongbox"><div class="kwx" data-x="1">×</div><h3>${esc(title||"まちがえた単語")}（${keys.length}語）</h3>
+   <div class="mini">発音と意味をたしかめましょう。この単語は「まちがい復習」に自動で入りました。</div>
+   <div class="wrongscroll">${wrongTable(keys,false)}</div>
+   <div class="kwbtn" style="margin-top:10px"><button class="main" data-act="review">この単語で復習クイズ</button> <button class="sub" data-act="close">あとで</button></div></div>`;
+  ov.addEventListener("click",e=>{
+    if(e.target===ov||e.target.dataset.x||e.target.dataset.act==="close"){closeWrongPop();return;}
+    if(e.target.dataset.act==="review"){closeWrongPop();show("w");startWQuiz(keys);}
+  });
+  document.body.appendChild(ov);wrongPopEl=ov;
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeWrongPop();});
+function buildWSec(){
+  return `<section class="pat" id="patW"><div class="card"><h2>まちがい復習（まちがえた単語）</h2>
+  <p>ドリルや意味クイズでまちがえた単語が、自動でここに入ります。意味を選ぶ4択クイズで正解すると、リストから消えていきます。</p>
+  <div id="wList"></div>
+  <div style="margin-top:10px"><button class="main" id="wStart">復習クイズを始める</button> <button class="sub" id="wPop">一覧をポップで見る</button></div></div><div id="wBody"></div></section>`;
+}
+function renderW(){
+  const keys=Object.keys(wrongs);
+  document.getElementById("wList").innerHTML=keys.length?wrongTable(keys,true):`<div class="mini">まちがえた単語はありません。すばらしいです！ドリルや意味クイズでまちがえると、ここに入ります。</div>`;
+  document.querySelectorAll("#wList button[data-wdel]").forEach(b=>b.onclick=()=>{delete wrongs[b.dataset.wdel];saveWrong();buildNav();renderW();});
+  document.getElementById("wStart").onclick=()=>startWQuiz();
+  document.getElementById("wPop").onclick=()=>openWrongPop(Object.keys(wrongs),"まちがえた単語の一覧");
+  document.getElementById("wBody").innerHTML="";
+}
+function startWQuiz(only){
+  const all=Object.keys(wrongs), body=document.getElementById("wBody");
+  const keys=(only&&only.length?only.filter(k=>wrongs[k]!==undefined):all);
+  if(!keys.length){body.innerHTML=`<div class="card">復習する単語はありません。</div>`;return;}
+  const seeds=pick(keys,Math.min(10,keys.length));
+  const pool=[...new Set([...Object.values(MEAN),...Object.values(KWALL)])].filter(Boolean);
+  const qs=seeds.map(w=>{
+    const correct=wrongs[w]||meaningOf(w);
+    const ds=pick(pool.filter(m=>m!==correct),3);
+    const o=shuffle([correct,...ds]);
+    return {w,opts:o,ans:o.indexOf(correct)};
+  });
+  let done=0,ok=0;
+  body.innerHTML=`<div class="card"><h2>復習クイズ（意味を選ぶ）</h2><div class="mini">英単語の意味を、4つの中から選びなさい。正解した単語はリストから消えます。</div>`+qs.map((q,i)=>`<div class="q" data-i="${i}"><div class="stem"><span class="qn">${i+1}</span>${esc(q.w)}${spk(q.w)}</div><div class="opts long">`+q.opts.map((t,k)=>`<button class="opt" data-k="${k}">${L[k]}　${esc(t)}</button>`).join("")+`</div><div class="ex"></div></div>`).join("")+`<div class="score" id="wScore"></div><div style="margin-top:8px"><button class="main" id="wAgain">もう一度（のこりの単語で）</button></div></div>`;
+  body.querySelectorAll(".q").forEach(div=>{
+    const q=qs[+div.dataset.i];
+    div.querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>{
+      if(div.dataset.done)return;div.dataset.done="1";
+      const k=+btn.dataset.k;
+      div.querySelectorAll(".opt").forEach(b=>{b.classList.add("locked");const bi=+b.dataset.k;if(bi===q.ans)b.classList.add("ok");else if(bi===k)b.classList.add("ng");});
+      const ex=div.querySelector(".ex");
+      const good=k===q.ans;
+      ex.innerHTML=`<span class="r ${good?"ok":"ng"}">${good?"正解です！この単語は復習リストから消えました。":"ざんねん。正解は "+L[q.ans]+" です。もう一度復習しましょう。"}</span><br>${esc(q.w)} ＝ ${esc(q.opts[q.ans])}`;
+      ex.classList.add("show");
+      if(good){confetti(btn);delete wrongs[q.w];saveWrong();buildNav();}
+      done++;if(good)ok++;
+      document.getElementById("wScore").textContent=done<qs.length?`${done} / ${qs.length} 問 解答済み`:`結果：${ok} / ${qs.length} 問正解`+(wrongCount()?`（のこり ${wrongCount()} 語）`:"　まちがい単語はぜんぶ復習できました！");
+    });
+  });
+  document.getElementById("wAgain").onclick=()=>{if(wrongCount()){renderListOnly();startWQuiz();}else{renderW();}};
+  body.scrollIntoView({behavior:"smooth"});
+}
+function renderListOnly(){const keys=Object.keys(wrongs);document.getElementById("wList").innerHTML=keys.length?wrongTable(keys,true):"";document.querySelectorAll("#wList button[data-wdel]").forEach(b=>b.onclick=()=>{delete wrongs[b.dataset.wdel];saveWrong();buildNav();renderListOnly();});}
+
+/* ===== 起動 ===== */
+main.innerHTML=PATTERNS.map(buildPattern).join("")+buildVocab()+buildDrill()+buildKSec()+buildWSec();
+PATTERNS.forEach((p,i)=>attachInstant(i));
+show(0);
+</script>
+</body>
+</html>
