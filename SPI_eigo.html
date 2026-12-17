@@ -66,6 +66,8 @@ table.v td.w{font-weight:bold;white-space:nowrap}
 .voice{font-size:.8rem;color:#777}
 .kw{border-bottom:2px solid var(--warn);background:#fff4d6;border-radius:3px;padding:0 2px;cursor:pointer}
 .kw:hover{background:#ffe7a8}
+.savechips{margin-top:10px;padding:8px 10px;background:#fffaf0;border:1px dashed var(--warn);border-radius:8px}
+.savechips .kw{display:inline-block;margin:3px 8px 3px 0;padding:2px 8px;font-size:1.02rem}
 .wrongov{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:12px}
 .wrongbox{position:relative;background:#fff;border:2px solid var(--main);border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.3);padding:16px 18px;width:min(96vw,520px);max-height:86vh;display:flex;flex-direction:column}
 .wrongbox h3{margin:0 24px 4px 0;color:var(--main-d)}
@@ -314,9 +316,37 @@ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("spk")){e.preventDefault();speak(decodeURIComponent(e.target.dataset.say),e.target);}});
 function sayText(t){return t.replace(/\(\s*\)/g," blank ");}
 function doneSentence(p,q){
-  if(p.id!=="kuran"||!q.stem) return "";
-  const full=q.stem.replace(/\(\s*\)/,q.opts[q.ans]);
-  return `<br><span class="mini">完成した文：</span>${esc(full)}${spk(full)}`;
+  let h="";
+  if(p.id==="kuran"&&q.stem){
+    const full=q.stem.replace(/\(\s*\)/,q.opts[q.ans]);
+    h+=`<br><span class="mini">完成した文：</span>${esc(full)}${spk(full)}`;
+  }
+  return h+saveChips(p,q);
+}
+/* 解答後に出す「保存できる単語」（タップで発音・意味・保存） */
+function saveChips(p,q){
+  if(!q||!q.opts||p.id==="chobun") return "";
+  const items=[],seen=new Set();
+  const add=(w,m)=>{const k=lc(w);if(!w||!m||seen.has(k))return;seen.add(k);items.push(tw(w,m));};
+  if(p.id==="kuran"){
+    const full=q.stem?q.stem.replace(/\(\s*\)/,q.opts[q.ans]).toLowerCase():"";
+    const ex=(q.ex||"").toLowerCase();
+    (p.vocab||[]).forEach(v=>{
+      const toks=(v[0].toLowerCase().match(/[a-z']+/g)||[]).filter(t=>t!=="ing"&&t!=="be");
+      if(!toks.length||toks.join("").length<4)return;
+      if(toks.every(t=>full.includes(t))||toks.every(t=>ex.includes(t)))add(v[0],v[1]);
+    });
+    const a=q.opts[q.ans];if(MEAN[lc(a)])add(a,MEAN[lc(a)]);
+  }else{
+    const ex=(q.ex||"").replace(/(^|[／>])[A-E] /g,"$1");
+    const local={};
+    ex.replace(/([A-Za-z][A-Za-z' ]*?)（([^）]+)）/g,(m,w,mn)=>{w=w.trim();if(w.split(" ").length<=3&&!local[lc(w)])local[lc(w)]=mn;return m;});
+    const words=[];if((p.id==="dougi"||p.id==="hangi")&&q.stem)words.push(q.stem);
+    q.opts.forEach(o=>words.push(o));
+    words.forEach(w=>add(w,local[lc(w)]||MEAN[lc(w)]));
+  }
+  if(!items.length)return "";
+  return `<div class="savechips"><span class="mini">💾 単語をタップすると、発音・意味が出て、保存できます：</span><br>${items.join("")}</div>`;
 }
 
 
@@ -430,7 +460,7 @@ function buildPattern(p,pi){
 }
 
 function buildNav(){
-  nav.innerHTML=PATTERNS.map((p,i)=>`<button data-p="${i}" class="${i===current?"on":""}">${p.name}<span class="dot ${prog[p.id]?"done":""}"></span></button>`).join("")+`<button data-p="v" class="${current==="v"?"on":""}">📖 単語一覧</button><button data-p="d" class="${current==="d"?"on":""}">🎯 単語ドリル</button><button data-p="k" class="${current==="k"?"on":""}">🔖 覚える単語</button><button data-p="w" class="${current==="w"?"on":""}">🔁 まちがい復習${wrongCount()?"（"+wrongCount()+"）":""}</button>`;
+  nav.innerHTML=PATTERNS.map((p,i)=>`<button data-p="${i}" class="${i===current?"on":""}">${p.name}<span class="dot ${prog[p.id]?"done":""}"></span></button>`).join("")+`<button data-p="v" class="${current==="v"?"on":""}">📖 単語一覧</button><button data-p="d" class="${current==="d"?"on":""}">🎯 単語ドリル</button><button data-p="k" class="${current==="k"?"on":""}">🔖 保存した単語${ksCount()?"（"+ksCount()+"）":""}</button><button data-p="w" class="${current==="w"?"on":""}">🔁 まちがい復習${wrongCount()?"（"+wrongCount()+"）":""}</button>`;
   nav.querySelectorAll("button").forEach(b=>b.onclick=()=>{const p=b.dataset.p;show(p==="v"||p==="d"||p==="k"||p==="w"?p:+p)});
 }
 
@@ -801,6 +831,8 @@ function loadKnown(){try{return JSON.parse(localStorage.getItem(KKEY)||"{}")}cat
 let known=loadKnown();
 function setKnown(id,on){if(on)known[id]=1;else delete known[id];try{localStorage.setItem(KKEY,JSON.stringify(known))}catch(e){}}
 const lc=w=>w.toLowerCase();
+/* タップすると発音・意味・保存のポップが出る単語 */
+function tw(w,m){const mm=m||MEAN[lc(w)]||KWALL[w]||"";if(!mm)return esc(w);return `<span class="kw" role="button" tabindex="0" data-b="${esc(lc(w))}" data-m="${esc(mm)}">${esc(w)}</span>`;}
 /* 意味の辞書と、同意語グループの索引 */
 const MEAN={}, GROUPS={}, PARTNERS={};
 SYN.forEach((g,gi)=>g[1].forEach(w=>{MEAN[lc(w)]=MEAN[lc(w)]||g[0];(GROUPS[lc(w)]=GROUPS[lc(w)]||[]).push(gi);}));
@@ -815,14 +847,14 @@ function pick(a,n){return shuffle(a).slice(0,n);}
 let vCat="syn", vOnlyNew=false;
 const CATS={syn:"同意語",ant:"反意語",eng:"英英辞典",phr:"熟語"};
 function rowsOf(cat){
-  if(cat==="syn"){const seen=new Set(),r=[];SYN.forEach(g=>g[1].forEach(w=>{if(seen.has(lc(w)))return;seen.add(lc(w));r.push({id:"syn:"+lc(w),cells:[spk(w),`<b>${esc(w)}</b>`,esc(g[0]),esc(g[1].filter(x=>x!==w).join(", "))]});}));return {head:["音声","英語","意味","同意語"],rows:r};}
-  if(cat==="ant")return {head:["音声","英語","反対の語"],rows:ANT.map(p=>({id:"ant:"+lc(p[0])+"/"+lc(p[2]),cells:[spk(p[0])+spk(p[2]),`<b>${esc(p[0])}</b>（${esc(p[1])}）<br>↔ <b>${esc(p[2])}</b>（${esc(p[3])}）`,""]}))};
-  if(cat==="eng")return {head:["音声","英語","意味","英語の説明"],rows:ENG.map(e=>({id:"eng:"+lc(e[0]),cells:[spk(e[0]),`<b>${esc(e[0])}</b>`,esc(e[1]),esc(e[2])+spk(e[2])+"<br><span class=\"mini\">"+esc(DEFJA[e[0]]||"")+"</span>"]}))};
+  if(cat==="syn"){const seen=new Set(),r=[];SYN.forEach(g=>g[1].forEach(w=>{if(seen.has(lc(w)))return;seen.add(lc(w));r.push({id:"syn:"+lc(w),cells:[spk(w),`<b>${tw(w,g[0])}</b>`,esc(g[0]),esc(g[1].filter(x=>x!==w).join(", "))]});}));return {head:["音声","英語","意味","同意語"],rows:r};}
+  if(cat==="ant")return {head:["音声","英語","反対の語"],rows:ANT.map(p=>({id:"ant:"+lc(p[0])+"/"+lc(p[2]),cells:[spk(p[0])+spk(p[2]),`<b>${tw(p[0],p[1])}</b>（${esc(p[1])}）<br>↔ <b>${tw(p[2],p[3])}</b>（${esc(p[3])}）`,""]}))};
+  if(cat==="eng")return {head:["音声","英語","意味","英語の説明"],rows:ENG.map(e=>({id:"eng:"+lc(e[0]),cells:[spk(e[0]),`<b>${tw(e[0],e[1])}</b>`,esc(e[1]),esc(e[2])+spk(e[2])+"<br><span class=\"mini\">"+esc(DEFJA[e[0]]||"")+"</span>"]}))};
   return {head:["音声","熟語","意味","例文"],rows:PHR.map(e=>({id:"phr:"+lc(e[0]),cells:[spk(e[0].replace(/[〜]/g,"something").replace("A","A").replace(/-ing/,"ing")),`<b>${esc(e[0])}</b>`,esc(e[1]),esc(e[2])+spk(e[2])+"<br>"+esc(e[3])]}))};
 }
 function buildVocab(){
   return `<section class="pat" id="patV"><div class="card"><h2>単語一覧表（頻出 約370項目）</h2>
-  <p>🔊を押すと英語の発音が聞けます。覚えた項目にチェックを入れると、「まだの項目だけ」に絞れます。</p>
+  <p>🔊を押すと英語の発音が聞けます。<b>黄色い単語をタップ</b>すると、発音・意味が出て、「保存する」で保存できます（保存した単語は「🔖 保存した単語」で復習テストができます）。覚えた項目にチェックを入れると、「まだの項目だけ」に絞れます。</p>
   <div class="vbar" id="vCats"></div>
   <label class="mini"><input type="checkbox" id="vNew"> まだ覚えていない項目だけ表示する</label>
   <div class="score" id="vCount"></div><div class="voice" id="voiceInfo"></div></div><div id="vBody"></div></section>`;
@@ -845,7 +877,7 @@ function renderVocab(){
 /* ドリル（毎回ちがう問題が出ます） */
 let dCat="syn", dOnlyNew=false, drill=null;
 function mkOpts(correct,distr){const o=shuffle([correct,...distr]);return {opts:o,ans:o.indexOf(correct)};}
-function meansHTML(opts){return opts.map((w,i)=>`${L[i]} ${esc(w)}（${esc(MEAN[lc(w)]||"")}）`).join("／");}
+function meansHTML(opts){return opts.map((w,i)=>`${L[i]} ${tw(w)}（${esc(MEAN[lc(w)]||"")}）`).join("／");}
 function candidates(cat){
   if(cat==="syn"){let c=SYN.filter(g=>g[1].length>=2).flatMap(g=>g[1]);if(dOnlyNew)c=c.filter(w=>!known["syn:"+lc(w)]);return c;}
   if(cat==="ant"){let c=ANT.map((p,i)=>i);if(dOnlyNew)c=c.filter(i=>!known["ant:"+lc(ANT[i][0])+"/"+lc(ANT[i][2])]);return c;}
@@ -862,7 +894,7 @@ function genQ(cat,seed){
     const pool=ALLW.filter(x=>!forb.has(x)&&!ds.includes(x)&&!synOf(correct).has(x));
     ds=ds.concat(pick(pool,4-ds.length));
     const m=mkOpts(correct,ds);
-    return {words:[w,correct],stem:w,sub:"最初の単語と最も近い意味の語を選びなさい。",opts:m.opts,ans:m.ans,ex:`${esc(w)}（${esc(MEAN[lc(w)]||"")}）の同意語は ${esc(correct)} です。<br>${meansHTML(m.opts)}`};
+    return {words:[w,correct],stem:w,sub:"最初の単語と最も近い意味の語を選びなさい。",opts:m.opts,ans:m.ans,ex:`${tw(w)}（${esc(MEAN[lc(w)]||"")}）の同意語は ${tw(correct)} です。<br>${meansHTML(m.opts)}`};
   }
   if(cat==="ant"){
     const p=ANT[seed], flip=Math.random()<0.5;
@@ -872,12 +904,12 @@ function genQ(cat,seed){
     const pool=ALLW.filter(x=>!forb.has(x)&&!ds.includes(x));
     ds=ds.concat(pick(pool,4-ds.length));
     const m=mkOpts(b,ds);
-    return {words:[a,b],stem:a,sub:"最初の単語と反対の意味の語を選びなさい。",opts:m.opts,ans:m.ans,ex:`${esc(a)}（${esc(MEAN[lc(a)]||"")}）の反対は ${esc(b)}（${esc(MEAN[lc(b)]||"")}）です。<br>${meansHTML(m.opts)}`};
+    return {words:[a,b],stem:a,sub:"最初の単語と反対の意味の語を選びなさい。",opts:m.opts,ans:m.ans,ex:`${tw(a)}（${esc(MEAN[lc(a)]||"")}）の反対は ${tw(b)}（${esc(MEAN[lc(b)]||"")}）です。<br>${meansHTML(m.opts)}`};
   }
   const e=ENG[seed];
   const ds=pick(ENG.filter((x,i)=>i!==seed).map(x=>x[0]),4);
   const m=mkOpts(e[0],ds);
-  return {words:[e[0]],stem:e[2],sub:"この説明に最も近い意味の語を選びなさい。",opts:m.opts,ans:m.ans,ex:`答えは ${esc(e[0])}（${esc(e[1])}）です。<br>${meansHTML(m.opts)}`};
+  return {words:[e[0]],stem:e[2],sub:"この説明に最も近い意味の語を選びなさい。",opts:m.opts,ans:m.ans,ex:`答えは ${tw(e[0],e[1])}（${esc(e[1])}）です。<br>${meansHTML(m.opts)}`};
 }
 function buildDrill(){
   return `<section class="pat" id="patD"><div class="card"><h2>単語ドリル（10問・毎回ちがう問題）</h2>
@@ -899,8 +931,8 @@ function startDrill(){
   const seeds=pick(c,Math.min(10,c.length));
   drill={cat:dCat,qs:seeds.map(s=>genQ(dCat,s)),done:0,ok:0,wrong:[],ww:[]};
   const body=document.getElementById("dBody");
-  body.innerHTML=`<div class="card"><h2>${CATS[dCat]}ドリル</h2><div class="mini">${drill.qs[0].sub}</div>`+drill.qs.map((q,i)=>{
-    return `<div class="q" data-i="${i}"><div class="stem"><span class="qn">${i+1}</span>${esc(q.stem)}${spk(q.stem)}</div>${drill.cat==="eng"?defBlock(q.stem):""}<div class="opts ${q.opts.some(t=>t.length>22)?"long":""}">`+q.opts.map((t,k)=>`<button class="opt" data-k="${k}">${L[k]}　${esc(t)}${spk(t)}</button>`).join("")+`</div><div class="ex"></div></div>`;
+  body.innerHTML=`<div class="card"><h2>${CATS[dCat]}ドリル</h2><div class="mini">${drill.qs[0].sub}</div><div class="mini">💡 黄色い単語をタップすると、発音・意味が出て、保存できます。</div>`+drill.qs.map((q,i)=>{
+    return `<div class="q" data-i="${i}"><div class="stem"><span class="qn">${i+1}</span>${drill.cat==="eng"?esc(q.stem):tw(q.stem)}${spk(q.stem)}</div>${drill.cat==="eng"?defBlock(q.stem):""}<div class="opts ${q.opts.some(t=>t.length>22)?"long":""}">`+q.opts.map((t,k)=>`<button class="opt" data-k="${k}">${L[k]}　${esc(t)}${spk(t)}</button>`).join("")+`</div><div class="ex"></div></div>`;
   }).join("")+`<div class="score" id="dScore"></div></div>`;
   body.querySelectorAll(".q").forEach(div=>{
     const q=drill.qs[+div.dataset.i];
@@ -960,16 +992,16 @@ function openPop(target){
   const pop=document.createElement("div");pop.className="kwpop";
   const draw=()=>{
     const saved=!!kws[b];
-    pop.innerHTML=`<div class="kwx" data-x="1">×</div><div class="kwb">${esc(b)}${spk(b)}</div><div class="kwm">${esc(mn)}</div>
-    <div class="kwbtn"><button class="${saved?"sub":"main"}" data-act="save">${saved?"覚えた ✓（取り消す）":"覚える"}</button>`+
-    (ksCount()>0?` <button class="sub" data-act="quiz">覚えた語でクイズ（${ksCount()}語）</button>`:"")+`</div>`;
+    pop.innerHTML=`<div class="kwx" data-x="1">×</div><div class="kwb">${esc(b)}${spk(b.replace(/[〜]/g,"something").replace(/-ing/g,"ing"))}</div><div class="kwm">${esc(mn)}</div>
+    <div class="kwbtn"><button class="${saved?"sub":"main"}" data-act="save">${saved?"保存しました ✓（取り消す）":"💾 保存する"}</button>`+
+    (ksCount()>0?` <button class="sub" data-act="quiz">保存した語で復習テスト（${ksCount()}語）</button>`:"")+`</div>`;
   };
   draw();
   pop.addEventListener("click",e=>{
     e.stopPropagation();
     if(e.target.dataset.x){closePop();return;}
     const act=e.target.dataset.act;
-    if(act==="save"){if(kws[b])delete kws[b];else kws[b]=mn;saveKS();draw();}
+    if(act==="save"){if(kws[b])delete kws[b];else kws[b]=mn;saveKS();draw();buildNav();}
     if(act==="quiz"){closePop();show("k");startKQuiz();}
   });
   document.body.appendChild(pop);popEl=pop;
@@ -990,32 +1022,45 @@ document.addEventListener("keydown",e=>{
   if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("kw")){e.preventDefault();openPop(e.target);}
 });
 
-/* 覚える単語の一覧とクイズ（意味の4択） */
+/* 保存した単語の一覧と復習テスト */
+let kMode="en";
+const KMODES={en:"英語 → 意味",ja:"意味 → 英語",mix:"ミックス"};
 function buildKSec(){
-  return `<section class="pat" id="patK"><div class="card"><h2>覚える単語（長文読解で選んだ語）</h2>
-  <p>長文の中の色つきの単語をタップして「覚える」を押すと、ここに集まります。この語の意味を4つの選択肢から選ぶクイズに挑戦できます。</p>
+  return `<section class="pat" id="patK"><div class="card"><h2>保存した単語（復習テスト）</h2>
+  <p>長文・同意語・反意語・単語一覧・ドリルの<b>黄色い単語をタップ</b>して「保存する」を押すと、ここに集まります。保存した単語で、4択の復習テスト（最大10問）に挑戦できます。</p>
+  <div class="vbar" id="kModes"></div>
   <div id="kList"></div>
-  <div style="margin-top:10px"><button class="main" id="kStart">クイズを始める</button></div></div><div id="kBody"></div></section>`;
+  <div style="margin-top:10px"><button class="main" id="kStart">復習テストを始める</button></div></div><div id="kBody"></div></section>`;
 }
 function renderK(){
   const keys=Object.keys(kws);
-  document.getElementById("kList").innerHTML=keys.length?`<table class="v"><tr><th style="width:56px">音声</th><th>英語</th><th>意味</th><th style="width:60px">削除</th></tr>`+keys.map(k=>`<tr><td>${spk(k)}</td><td class="w">${esc(k)}</td><td>${esc(kws[k])}</td><td><button class="sub" data-del="${esc(k)}">×</button></td></tr>`).join("")+`</table>`:`<div class="mini">まだ単語がありません。長文読解のページで、色のついた単語をタップしてください。</div>`;
-  document.querySelectorAll("#kList button[data-del]").forEach(b=>b.onclick=()=>{delete kws[b.dataset.del];saveKS();renderK();});
+  document.getElementById("kList").innerHTML=keys.length?`<table class="v"><tr><th style="width:56px">音声</th><th>英語</th><th>意味</th><th style="width:60px">削除</th></tr>`+keys.map(k=>`<tr><td>${spk(k)}</td><td class="w">${esc(k)}</td><td>${esc(kws[k])}</td><td><button class="sub" data-del="${esc(k)}">×</button></td></tr>`).join("")+`</table>`:`<div class="mini">まだ保存した単語がありません。長文・単語一覧・ドリルの黄色い単語をタップして、「保存する」を押してください。</div>`;
+  document.querySelectorAll("#kList button[data-del]").forEach(b=>b.onclick=()=>{delete kws[b.dataset.del];saveKS();buildNav();renderK();});
   document.getElementById("kStart").onclick=startKQuiz;
+  const km=document.getElementById("kModes");
+  km.innerHTML=Object.keys(KMODES).map(k=>`<button class="${k===kMode?"main":"sub"}" data-m="${k}">${KMODES[k]}</button>`).join("");
+  km.querySelectorAll("button").forEach(b=>b.onclick=()=>{kMode=b.dataset.m;renderK();});
 }
 function startKQuiz(){
   const keys=Object.keys(kws), body=document.getElementById("kBody");
-  if(!keys.length){body.innerHTML=`<div class="card">「覚える」を押した単語がありません。長文読解で単語をタップして、「覚える」を押してください。</div>`;return;}
+  if(!keys.length){body.innerHTML=`<div class="card">保存した単語がありません。長文・単語一覧・ドリルの黄色い単語をタップして、「保存する」を押してください。</div>`;return;}
   const seeds=pick(keys,Math.min(10,keys.length));
-  const pool=[...new Set(Object.values(KWALL))];
+  const mpool=[...new Set([...Object.values(KWALL),...Object.values(MEAN)])].filter(Boolean);
   const qs=seeds.map(w=>{
-    const correct=kws[w];
-    const ds=pick(pool.filter(m=>m!==correct),3);
-    const o=shuffle([correct,...ds]);
-    return {w,opts:o,ans:o.indexOf(correct)};
+    const m=kws[w];
+    const t=kMode==="mix"?(Math.random()<0.5?"en":"ja"):kMode;
+    if(t==="ja"){
+      const syn=synOf(w);
+      const wp=ALLW.filter(x=>x!==lc(w)&&!syn.has(x)&&MEAN[x]&&MEAN[x]!==m);
+      const o=shuffle([w,...pick(wp,3)]);
+      return {t,w,m,stem:m,opts:o,ans:o.indexOf(w)};
+    }
+    const ds=pick(mpool.filter(x=>x!==m),3);
+    const o=shuffle([m,...ds]);
+    return {t,w,m,stem:w,opts:o,ans:o.indexOf(m)};
   });
   let done=0,ok=0;const kww=[];
-  body.innerHTML=`<div class="card"><h2>意味を選ぶクイズ</h2><div class="mini">英単語の意味を、4つの中から選びなさい。</div>`+qs.map((q,i)=>`<div class="q" data-i="${i}"><div class="stem"><span class="qn">${i+1}</span>${esc(q.w)}${spk(q.w)}</div><div class="opts long">`+q.opts.map((t,k)=>`<button class="opt" data-k="${k}">${L[k]}　${esc(t)}</button>`).join("")+`</div><div class="ex"></div></div>`).join("")+`<div class="score" id="kScore"></div><div style="margin-top:8px"><button class="main" id="kAgain">もう一度（別の順番で）</button></div></div>`;
+  body.innerHTML=`<div class="card"><h2>復習テスト（${KMODES[kMode]}）</h2><div class="mini">${kMode==="en"?"英単語の意味を、4つの中から選びなさい。":kMode==="ja"?"日本語の意味にあてはまる英単語を、4つの中から選びなさい。":"英単語の意味、または意味にあてはまる英単語を、4つの中から選びなさい。"}</div>`+qs.map((q,i)=>`<div class="q" data-i="${i}"><div class="stem"><span class="qn">${i+1}</span>${q.t==="ja"?"「"+esc(q.stem)+"」にあたる英単語は？":esc(q.stem)+spk(q.stem)}</div><div class="opts ${q.t==="ja"?"":"long"}">`+q.opts.map((t,k)=>`<button class="opt" data-k="${k}">${L[k]}　${esc(t)}${q.t==="ja"?spk(t):""}</button>`).join("")+`</div><div class="ex"></div></div>`).join("")+`<div class="score" id="kScore"></div><div style="margin-top:8px"><button class="main" id="kAgain">もう一度（別の順番で）</button></div></div>`;
   body.querySelectorAll(".q").forEach(div=>{
     const q=qs[+div.dataset.i];
     div.querySelectorAll(".opt").forEach(btn=>btn.onclick=()=>{
@@ -1023,9 +1068,9 @@ function startKQuiz(){
       const k=+btn.dataset.k;
       div.querySelectorAll(".opt").forEach(b=>{b.classList.add("locked");const bi=+b.dataset.k;if(bi===q.ans)b.classList.add("ok");else if(bi===k)b.classList.add("ng");});
       const ex=div.querySelector(".ex");
-      ex.innerHTML=`<span class="r ${k===q.ans?"ok":"ng"}">${k===q.ans?"正解です！":"ざんねん。正解は "+L[q.ans]+" です。"}</span><br>${esc(q.w)} ＝ ${esc(q.opts[q.ans])}`;
+      ex.innerHTML=`<span class="r ${k===q.ans?"ok":"ng"}">${k===q.ans?"正解です！":"ざんねん。正解は "+L[q.ans]+" です。"}</span><br>${esc(q.w)}${spk(q.w)} ＝ ${esc(q.m)}`;
       ex.classList.add("show");if(k===q.ans)confetti(btn);
-      done++;if(k===q.ans)ok++;else{addWrong(q.w,kws[q.w]);kww.push(q.w);}
+      done++;if(k===q.ans)ok++;else{addWrong(q.w,q.m);kww.push(q.w);}
       if(done===qs.length&&kww.length)setTimeout(()=>openWrongPop([...new Set(kww)],"今回まちがえた単語"),700);
       document.getElementById("kScore").textContent=done<qs.length?`${done} / ${qs.length} 問 解答済み`:`結果：${ok} / ${qs.length} 問正解`;
     });
