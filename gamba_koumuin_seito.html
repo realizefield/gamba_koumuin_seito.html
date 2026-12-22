@@ -217,6 +217,10 @@
   .s_keizai .card-footer-link{ background:#fef3e2; color:#b45309; }
 
 </style>
+<script>
+/* 生徒ページの入口：高認体験版の目印を消す（体験版を先に開いた方も教材を見られるように）。 */
+try{localStorage.removeItem('gamba_demo_start');localStorage.removeItem('gamba_demo_token');}catch(e){}
+</script>
 </head>
 <body>
 
