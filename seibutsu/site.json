@@ -1,0 +1,11 @@
+{
+ "title": "公務員GAMBA 生物",
+ "subject": "生物",
+ "green": "light-dark(#2f7d5b,#7fd6ad)",
+ "greenbg": "light-dark(#e6f4ec,#1b3127)",
+ "hd": "light-dark(#1f4e8c,#1b3558)",
+ "pdfKakunin": "",
+ "pdfEnsyu": "",
+ "store": "km_seibutu",
+ "abcKey": "gamba_km_bio_v1"
+}
